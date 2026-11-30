@@ -1,0 +1,18 @@
+{
+  "split": "dev",
+  "detector": "ssdlite320_mobilenet_v3_large (COCO_V1)",
+  "score_thresh": 0.3,
+  "iou_thresh": 0.5,
+  "max_person_height_px": 32.0,
+  "num_dev_images": 40,
+  "num_seed_errors": 7,
+  "seed_error_ids": [
+    "coco-000000243989",
+    "coco-000000107851",
+    "coco-000000349184",
+    "coco-000000138639",
+    "coco-000000363188",
+    "coco-000000477227",
+    "coco-000000158548"
+  ]
+}

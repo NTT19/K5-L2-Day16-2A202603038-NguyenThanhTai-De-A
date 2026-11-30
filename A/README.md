@@ -117,11 +117,58 @@ thì top `K = 20` ảnh được chọn (`proposed`) sẽ đạt tỷ lệ ảnh
 
 ### Dữ liệu và quyền sử dụng
 
-[Nêu lý do chọn dữ liệu, cách chia tập, số mẫu hoặc số cảnh và những giới hạn. Ghi quyền của dữ liệu, nhãn và mô hình nếu dùng. Nếu tự thu dữ liệu, mô tả cách xin đồng ý, bảo vệ người tham gia và giới hạn quyền xem. Ghi rõ nguồn nếu dùng dữ liệu diễn cảnh hoặc mô phỏng.]
+#### 1. Lý do chọn dữ liệu và cách chia tập
+- **Nguồn dữ liệu:** Lấy mẫu con từ **COCO 2017 Validation** (`instances_val2017.json`, `5.000` ảnh gốc) vì bộ dữ liệu có sẵn nhãn khung bao lớp `person` (`iscrowd`, kích thước pixel chính xác), đa dạng bối cảnh ngoài trời/đô thị có người ở xa và có sẵn URL giấy phép từng ảnh để kiểm quyền minh bạch.
+- **Cách chia tập & chống rò rỉ nhãn:**
+  - Sắp xếp tất định toàn bộ `5.000` ảnh COCO `val2017` theo `image_id`, xáo trộn với `seed = 16` và lấy `200` ảnh đầu tiên (`scripts/01_prepare_data.py`).
+  - Chia cứng **`40` ảnh đầu làm tập `dev`** (dùng để tìm tập lỗi hạt giống `E_seed` qua `work/dev_gt.json`) và **`160` ảnh tiếp theo làm kho ứng viên `pool`** (`work/pool_metadata.csv` hoàn toàn **không chứa nhãn**).
+  - Toàn bộ nhãn GT của `pool` được tách và khóa riêng trong `locked/pool_gt_LOCKED.json` (đã đưa vào `.gitignore`), chỉ mở ở bước xác minh cuối cùng sau khi các phương pháp đã chốt danh sách `K = 20`.
+- **Số mẫu, số cảnh và giới hạn:**
+  - Tổng cộng `200` ảnh (`dev = 40`, `pool = 160`, `excluded = 0`), mỗi ảnh được lưu kèm `sha256` checksum trong `A/data_manifest.csv`.
+  - **Giới hạn về `group_id` (nhóm cảnh):** Ảnh COCO 2017 được thu thập độc lập từ Flickr và không cung cấp mã chuyến/cảnh (`scene_id` / `session_id`), do đó cột `group_id` trong `A/data_manifest.csv` được ghi trung thực là `unknown`. Đây là giới hạn của bộ dữ liệu khi không thể đảm bảo tuyệt đối không có ảnh chụp cùng địa điểm giữa `dev` và `pool`.
+
+#### 2. Quyền sử dụng dữ liệu, nhãn và mô hình
+- **Nhãn COCO 2017:** Phát hành theo giấy phép `CC BY 4.0` ([COCO Terms of Use](https://cocodataset.org/#termsofuse)), được phép sử dụng cho mục đích học tập/nghiên cứu (`approved_use = lab`).
+- **Ảnh gốc (Flickr Creative Commons):** Đã kiểm tra URL giấy phép từng ảnh trong `200/200` mẫu (`rights_status = allowed`, `excluded = 0`), ghi chi tiết trong `A/data_manifest.csv`:
+  - Cho phép chia sẻ bản vẽ chồng khung bao minh họa (`share_allowed = yes`, **132 ảnh**): `CC BY-NC-SA 2.0` (`61`), `CC BY 2.0` (`32`), `CC BY-NC 2.0` (`23`), `CC BY-SA 2.0` (`16`).
+  - Không cho phép chia sẻ bản chỉnh sửa/vẽ đè khung bao (`share_allowed = no`, **68 ảnh**): `CC BY-NC-ND 2.0` (`58`), `CC BY-ND 2.0` (`10`) do điều khoản `NoDerivs` (ND) — các ảnh này vẫn hợp lệ để chạy đánh giá nội bộ trong lab nhưng **tuyệt đối không** đẩy ảnh gốc hoặc ảnh vẽ đè box lên repo công khai.
+  - Toàn bộ thư mục ảnh thô `data_local/` đã được đưa vào `.gitignore`; chỉ những ảnh minh họa có `share_allowed = yes` mới được xuất kèm nguồn giấy phép trong báo cáo.
+- **Mô hình sử dụng:**
+  - `torchvision.models.detection.ssdlite320_mobilenet_v3_large` (weights `COCO_V1`) và `torchvision.models.resnet18` (weights `IMAGENET1K_V1` / `DEFAULT`): thư viện PyTorch/Torchvision phát hành theo giấy phép **BSD-3-Clause**; trọng số huấn luyện sẵn được dùng ở chế độ suy luận (`eval`), không huấn luyện lại và không tái phân phối tệp trọng số trong repo.
 
 ### Cài đặt và chạy lại
 
-[Ghi phiên bản thư viện, lệnh hoặc thứ tự ô notebook, cấu hình và một bước có thể chạy lại khi demo.]
+#### 1. Môi trường và thư viện
+- Python `3.10+` (chạy trên CPU, không yêu cầu GPU).
+- Khởi tạo môi trường ảo và cài thư viện:
+  ```bash
+  python3 -m venv .venv
+  source .venv/bin/activate
+  python -m pip install -U pip
+  python -m pip install torch torchvision pillow matplotlib
+  ```
+- Danh sách phiên bản chính xác được lưu trong `requirements.txt` (cập nhật sau khi hoàn tất chạy thử nghiệm cuối).
+
+#### 2. Thứ tự chạy lại toàn bộ pipeline
+1. **Bước 1 — Tải 200 ảnh COCO 2017 val, kiểm quyền và chia tập `dev`/`pool`:**
+   ```bash
+   python scripts/01_prepare_data.py --seed 16 --num-dev 40 --num-pool 160 --checked-by "Nguoi-1 (hungtun)"
+   ```
+   - Đầu ra: `A/data_manifest.csv`, `work/dev_gt.json`, `work/pool_metadata.csv`, `locked/pool_gt_LOCKED.json` (khóa riêng) và ảnh lưu cục bộ tại `data_local/images/`.
+2. **Bước 2 — Kiểm tra mô hình (`smoke test` 5 ảnh `dev`):**
+   ```bash
+   python scripts/02_smoke_test_models.py
+   ```
+3. **Bước 3 — Chạy `SSDlite320` và xác minh lỗi trên tập `dev` để xuất `seed_error_ids`:**
+   ```bash
+   python scripts/03_verify_dev.py --score-thresh 0.30 --iou-thresh 0.50 --max-height 32.0
+   ```
+   - Đầu ra: `work/dev_ssdlite_preds.json`, `work/dev_verification.json`, `work/seed_error_ids.json`.
+   - Kiểm tra nhanh unit test của hàm xác minh độc lập: `python scripts/verify.py`.
+4. **Bước 4 — Xếp hạng `pool` (`baseline`, `proposed`, và phương pháp bổ sung) & mở nhãn xác minh:** *(sẽ bổ sung lệnh chính xác sau khi ghép script Giai đoạn 2 của Người 2 và Giai đoạn 3 của Người 1).*
+
+#### 3. Bước chạy lại khi demo
+- Chạy trực tiếp `python scripts/verify.py` và `python scripts/03_verify_dev.py` (chạy CPU ~10–15 giây) để chứng minh quy trình xác minh `IoU >= 0.50`, `score >= 0.30`, `height < 32 px` và tái tạo chính xác danh sách `work/seed_error_ids.json`.
 
 ### Đối chứng và kết quả
 

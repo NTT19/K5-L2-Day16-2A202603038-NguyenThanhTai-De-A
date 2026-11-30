@@ -2,21 +2,21 @@
   "schema": "day16-codex-v1",
   "group_id": "36",
   "track": "A",
-  "status": "draft",
+  "status": "partial",
   "protocol": {
-    "pool": "",
+    "pool": "coco-2017-val-seed16-pool160",
     "evaluation_unit": "image",
     "baseline": {
-      "name": "",
-      "seed": null
+      "name": "Lấy mẫu ngẫu nhiên không hoàn lại (seed=16)",
+      "seed": 16
     },
     "proposed": {
-      "name": "",
+      "name": "Tìm ảnh tương tự theo max cosine similarity trên embedding ResNet18 từ tập lỗi hạt giống dev",
       "seed": null
     },
-    "split_rule": "",
-    "verification_rule": "",
-    "k": null,
-    "target_failure": ""
+    "split_rule": "Xáo trộn tất định 5.000 ảnh COCO 2017 validation với seed=16, lấy 200 ảnh đầu: 40 ảnh đầu làm tập dev, 160 ảnh sau làm kho ứng viên pool. Khóa riêng nhãn GT của pool trong locked/pool_gt_LOCKED.json và chỉ mở sau khi đã chốt danh sách top K=20.",
+    "verification_rule": "Chạy detector torchvision ssdlite320_mobilenet_v3_large (weights=COCO_V1), lọc dự đoán lớp person có score >= 0.30, đối chiếu với GT lớp person (iscrowd=0, height < 32 px) bằng ngưỡng IoU >= 0.50 sau khi đã khóa danh sách top K.",
+    "k": 20,
+    "target_failure": "Ảnh có ít nhất một người nhỏ (GT lớp person, iscrowd=0, chiều cao < 32 px) mà ssdlite320_mobilenet_v3_large (COCO_V1) bỏ sót (không có dự đoán person nào đạt score >= 0.30 và IoU >= 0.50)."
   }
 }

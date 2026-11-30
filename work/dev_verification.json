@@ -1,0 +1,1104 @@
+{
+  "split": "dev",
+  "detector": "torchvision.models.detection.ssdlite320_mobilenet_v3_large (COCO_V1)",
+  "protocol": {
+    "score_thresh": 0.3,
+    "iou_thresh": 0.5,
+    "max_person_height_px": 32.0,
+    "iscrowd_excluded": true
+  },
+  "timing_sec": {
+    "model_load": 1.898,
+    "dev_infer": 6.957
+  },
+  "counts": {
+    "num_dev_images": 40,
+    "num_images_with_small_person": 7,
+    "num_verified_failure_images": 7,
+    "total_small_gt_persons": 35,
+    "total_missed_small_persons": 35
+  },
+  "seed_error_ids": [
+    "coco-000000243989",
+    "coco-000000107851",
+    "coco-000000349184",
+    "coco-000000138639",
+    "coco-000000363188",
+    "coco-000000477227",
+    "coco-000000158548"
+  ],
+  "results": {
+    "coco-000000191672": {
+      "verified": false,
+      "num_gt_persons": 1,
+      "num_small_gt_persons": 0,
+      "num_missed_small_persons": 0,
+      "num_matched_small_persons": 0,
+      "num_preds_above_thresh": 1,
+      "missed_gt_boxes": [],
+      "matched_gt_boxes": []
+    },
+    "coco-000000094871": {
+      "verified": false,
+      "num_gt_persons": 4,
+      "num_small_gt_persons": 0,
+      "num_missed_small_persons": 0,
+      "num_matched_small_persons": 0,
+      "num_preds_above_thresh": 5,
+      "missed_gt_boxes": [],
+      "matched_gt_boxes": []
+    },
+    "coco-000000421834": {
+      "verified": false,
+      "num_gt_persons": 0,
+      "num_small_gt_persons": 0,
+      "num_missed_small_persons": 0,
+      "num_matched_small_persons": 0,
+      "num_preds_above_thresh": 0,
+      "missed_gt_boxes": [],
+      "matched_gt_boxes": []
+    },
+    "coco-000000521601": {
+      "verified": false,
+      "num_gt_persons": 0,
+      "num_small_gt_persons": 0,
+      "num_missed_small_persons": 0,
+      "num_matched_small_persons": 0,
+      "num_preds_above_thresh": 0,
+      "missed_gt_boxes": [],
+      "matched_gt_boxes": []
+    },
+    "coco-000000243989": {
+      "verified": true,
+      "num_gt_persons": 7,
+      "num_small_gt_persons": 1,
+      "num_missed_small_persons": 1,
+      "num_matched_small_persons": 0,
+      "num_preds_above_thresh": 5,
+      "missed_gt_boxes": [
+        {
+          "ann_id": 2003035,
+          "bbox_xywh": [
+            27.53,
+            406.6,
+            55.43,
+            31.4
+          ],
+          "bbox_xyxy": [
+            27.53,
+            406.6,
+            82.96,
+            438.0
+          ],
+          "height_px": 31.4,
+          "area_px2": 1074.45,
+          "best_pred_iou": 0.0038,
+          "best_pred_score": 0.6972
+        }
+      ],
+      "matched_gt_boxes": []
+    },
+    "coco-000000107851": {
+      "verified": true,
+      "num_gt_persons": 14,
+      "num_small_gt_persons": 8,
+      "num_missed_small_persons": 8,
+      "num_matched_small_persons": 0,
+      "num_preds_above_thresh": 0,
+      "missed_gt_boxes": [
+        {
+          "ann_id": 486079,
+          "bbox_xywh": [
+            391.48,
+            239.06,
+            12.97,
+            14.98
+          ],
+          "bbox_xyxy": [
+            391.48,
+            239.06,
+            404.45,
+            254.04
+          ],
+          "height_px": 14.98,
+          "area_px2": 106.51,
+          "best_pred_iou": 0.0,
+          "best_pred_score": 0.0
+        },
+        {
+          "ann_id": 515734,
+          "bbox_xywh": [
+            225.05,
+            236.0,
+            7.65,
+            12.71
+          ],
+          "bbox_xyxy": [
+            225.05,
+            236.0,
+            232.7,
+            248.71
+          ],
+          "height_px": 12.71,
+          "area_px2": 61.39,
+          "best_pred_iou": 0.0,
+          "best_pred_score": 0.0
+        },
+        {
+          "ann_id": 1216587,
+          "bbox_xywh": [
+            241.34,
+            240.03,
+            6.67,
+            17.79
+          ],
+          "bbox_xyxy": [
+            241.34,
+            240.03,
+            248.01,
+            257.82
+          ],
+          "height_px": 17.79,
+          "area_px2": 45.52,
+          "best_pred_iou": 0.0,
+          "best_pred_score": 0.0
+        },
+        {
+          "ann_id": 1754406,
+          "bbox_xywh": [
+            216.24,
+            233.68,
+            10.95,
+            18.2
+          ],
+          "bbox_xyxy": [
+            216.24,
+            233.68,
+            227.19,
+            251.88
+          ],
+          "height_px": 18.2,
+          "area_px2": 82.51,
+          "best_pred_iou": 0.0,
+          "best_pred_score": 0.0
+        },
+        {
+          "ann_id": 2026046,
+          "bbox_xywh": [
+            16.33,
+            228.51,
+            14.78,
+            31.95
+          ],
+          "bbox_xyxy": [
+            16.33,
+            228.51,
+            31.11,
+            260.46
+          ],
+          "height_px": 31.95,
+          "area_px2": 316.18,
+          "best_pred_iou": 0.0,
+          "best_pred_score": 0.0
+        },
+        {
+          "ann_id": 2029272,
+          "bbox_xywh": [
+            30.39,
+            229.92,
+            11.18,
+            20.21
+          ],
+          "bbox_xyxy": [
+            30.39,
+            229.92,
+            41.57,
+            250.13
+          ],
+          "height_px": 20.21,
+          "area_px2": 116.26,
+          "best_pred_iou": 0.0,
+          "best_pred_score": 0.0
+        },
+        {
+          "ann_id": 2032750,
+          "bbox_xywh": [
+            408.28,
+            252.63,
+            11.46,
+            17.18
+          ],
+          "bbox_xyxy": [
+            408.28,
+            252.63,
+            419.74,
+            269.81
+          ],
+          "height_px": 17.18,
+          "area_px2": 87.53,
+          "best_pred_iou": 0.0,
+          "best_pred_score": 0.0
+        },
+        {
+          "ann_id": 2033734,
+          "bbox_xywh": [
+            231.36,
+            234.32,
+            8.64,
+            17.07
+          ],
+          "bbox_xyxy": [
+            231.36,
+            234.32,
+            240.0,
+            251.39
+          ],
+          "height_px": 17.07,
+          "area_px2": 63.54,
+          "best_pred_iou": 0.0,
+          "best_pred_score": 0.0
+        }
+      ],
+      "matched_gt_boxes": []
+    },
+    "coco-000000352618": {
+      "verified": false,
+      "num_gt_persons": 0,
+      "num_small_gt_persons": 0,
+      "num_missed_small_persons": 0,
+      "num_matched_small_persons": 0,
+      "num_preds_above_thresh": 0,
+      "missed_gt_boxes": [],
+      "matched_gt_boxes": []
+    },
+    "coco-000000554579": {
+      "verified": false,
+      "num_gt_persons": 3,
+      "num_small_gt_persons": 0,
+      "num_missed_small_persons": 0,
+      "num_matched_small_persons": 0,
+      "num_preds_above_thresh": 3,
+      "missed_gt_boxes": [],
+      "matched_gt_boxes": []
+    },
+    "coco-000000189451": {
+      "verified": false,
+      "num_gt_persons": 0,
+      "num_small_gt_persons": 0,
+      "num_missed_small_persons": 0,
+      "num_matched_small_persons": 0,
+      "num_preds_above_thresh": 0,
+      "missed_gt_boxes": [],
+      "matched_gt_boxes": []
+    },
+    "coco-000000311883": {
+      "verified": false,
+      "num_gt_persons": 0,
+      "num_small_gt_persons": 0,
+      "num_missed_small_persons": 0,
+      "num_matched_small_persons": 0,
+      "num_preds_above_thresh": 0,
+      "missed_gt_boxes": [],
+      "matched_gt_boxes": []
+    },
+    "coco-000000349184": {
+      "verified": true,
+      "num_gt_persons": 7,
+      "num_small_gt_persons": 2,
+      "num_missed_small_persons": 2,
+      "num_matched_small_persons": 0,
+      "num_preds_above_thresh": 1,
+      "missed_gt_boxes": [
+        {
+          "ann_id": 1693067,
+          "bbox_xywh": [
+            350.42,
+            202.49,
+            19.74,
+            31.0
+          ],
+          "bbox_xyxy": [
+            350.42,
+            202.49,
+            370.16,
+            233.49
+          ],
+          "height_px": 31.0,
+          "area_px2": 346.0,
+          "best_pred_iou": 0.0,
+          "best_pred_score": 0.0
+        },
+        {
+          "ann_id": 2161376,
+          "bbox_xywh": [
+            384.94,
+            211.16,
+            12.51,
+            25.56
+          ],
+          "bbox_xyxy": [
+            384.94,
+            211.16,
+            397.45,
+            236.72
+          ],
+          "height_px": 25.56,
+          "area_px2": 204.23,
+          "best_pred_iou": 0.0,
+          "best_pred_score": 0.0
+        }
+      ],
+      "matched_gt_boxes": []
+    },
+    "coco-000000219283": {
+      "verified": false,
+      "num_gt_persons": 0,
+      "num_small_gt_persons": 0,
+      "num_missed_small_persons": 0,
+      "num_matched_small_persons": 0,
+      "num_preds_above_thresh": 0,
+      "missed_gt_boxes": [],
+      "matched_gt_boxes": []
+    },
+    "coco-000000341973": {
+      "verified": false,
+      "num_gt_persons": 2,
+      "num_small_gt_persons": 0,
+      "num_missed_small_persons": 0,
+      "num_matched_small_persons": 0,
+      "num_preds_above_thresh": 2,
+      "missed_gt_boxes": [],
+      "matched_gt_boxes": []
+    },
+    "coco-000000138639": {
+      "verified": true,
+      "num_gt_persons": 14,
+      "num_small_gt_persons": 10,
+      "num_missed_small_persons": 10,
+      "num_matched_small_persons": 0,
+      "num_preds_above_thresh": 6,
+      "missed_gt_boxes": [
+        {
+          "ann_id": 1236166,
+          "bbox_xywh": [
+            103.83,
+            317.24,
+            16.76,
+            25.75
+          ],
+          "bbox_xyxy": [
+            103.83,
+            317.24,
+            120.59,
+            342.99
+          ],
+          "height_px": 25.75,
+          "area_px2": 184.28,
+          "best_pred_iou": 0.0487,
+          "best_pred_score": 0.7325
+        },
+        {
+          "ann_id": 1250467,
+          "bbox_xywh": [
+            165.57,
+            317.4,
+            10.03,
+            13.31
+          ],
+          "bbox_xyxy": [
+            165.57,
+            317.4,
+            175.6,
+            330.71
+          ],
+          "height_px": 13.31,
+          "area_px2": 82.73,
+          "best_pred_iou": 0.0,
+          "best_pred_score": 0.0
+        },
+        {
+          "ann_id": 1272737,
+          "bbox_xywh": [
+            187.55,
+            313.72,
+            8.84,
+            18.53
+          ],
+          "bbox_xyxy": [
+            187.55,
+            313.72,
+            196.39,
+            332.25
+          ],
+          "height_px": 18.53,
+          "area_px2": 106.01,
+          "best_pred_iou": 0.0,
+          "best_pred_score": 0.0
+        },
+        {
+          "ann_id": 1291953,
+          "bbox_xywh": [
+            290.93,
+            315.8,
+            7.96,
+            24.13
+          ],
+          "bbox_xyxy": [
+            290.93,
+            315.8,
+            298.89,
+            339.93
+          ],
+          "height_px": 24.13,
+          "area_px2": 138.7,
+          "best_pred_iou": 0.0,
+          "best_pred_score": 0.0
+        },
+        {
+          "ann_id": 1310946,
+          "bbox_xywh": [
+            211.02,
+            314.01,
+            8.36,
+            19.57
+          ],
+          "bbox_xyxy": [
+            211.02,
+            314.01,
+            219.38,
+            333.58
+          ],
+          "height_px": 19.57,
+          "area_px2": 113.57,
+          "best_pred_iou": 0.0,
+          "best_pred_score": 0.0
+        },
+        {
+          "ann_id": 1312795,
+          "bbox_xywh": [
+            195.95,
+            313.19,
+            13.9,
+            24.13
+          ],
+          "bbox_xyxy": [
+            195.95,
+            313.19,
+            209.85,
+            337.32
+          ],
+          "height_px": 24.13,
+          "area_px2": 150.76,
+          "best_pred_iou": 0.0,
+          "best_pred_score": 0.0
+        },
+        {
+          "ann_id": 1700112,
+          "bbox_xywh": [
+            69.59,
+            304.34,
+            5.42,
+            16.71
+          ],
+          "bbox_xyxy": [
+            69.59,
+            304.34,
+            75.01,
+            321.05
+          ],
+          "height_px": 16.71,
+          "area_px2": 60.87,
+          "best_pred_iou": 0.0,
+          "best_pred_score": 0.0
+        },
+        {
+          "ann_id": 1700927,
+          "bbox_xywh": [
+            59.9,
+            303.58,
+            6.57,
+            20.14
+          ],
+          "bbox_xyxy": [
+            59.9,
+            303.58,
+            66.47,
+            323.72
+          ],
+          "height_px": 20.14,
+          "area_px2": 77.29,
+          "best_pred_iou": 0.0,
+          "best_pred_score": 0.0
+        },
+        {
+          "ann_id": 2029391,
+          "bbox_xywh": [
+            33.26,
+            308.11,
+            20.78,
+            31.18
+          ],
+          "bbox_xyxy": [
+            33.26,
+            308.11,
+            54.04,
+            339.29
+          ],
+          "height_px": 31.18,
+          "area_px2": 311.25,
+          "best_pred_iou": 0.0,
+          "best_pred_score": 0.0
+        },
+        {
+          "ann_id": 2150858,
+          "bbox_xywh": [
+            80.76,
+            303.22,
+            7.36,
+            20.04
+          ],
+          "bbox_xyxy": [
+            80.76,
+            303.22,
+            88.12,
+            323.26
+          ],
+          "height_px": 20.04,
+          "area_px2": 94.87,
+          "best_pred_iou": 0.0,
+          "best_pred_score": 0.0
+        }
+      ],
+      "matched_gt_boxes": []
+    },
+    "coco-000000314541": {
+      "verified": false,
+      "num_gt_persons": 0,
+      "num_small_gt_persons": 0,
+      "num_missed_small_persons": 0,
+      "num_matched_small_persons": 0,
+      "num_preds_above_thresh": 0,
+      "missed_gt_boxes": [],
+      "matched_gt_boxes": []
+    },
+    "coco-000000186980": {
+      "verified": false,
+      "num_gt_persons": 0,
+      "num_small_gt_persons": 0,
+      "num_missed_small_persons": 0,
+      "num_matched_small_persons": 0,
+      "num_preds_above_thresh": 0,
+      "missed_gt_boxes": [],
+      "matched_gt_boxes": []
+    },
+    "coco-000000544444": {
+      "verified": false,
+      "num_gt_persons": 1,
+      "num_small_gt_persons": 0,
+      "num_missed_small_persons": 0,
+      "num_matched_small_persons": 0,
+      "num_preds_above_thresh": 1,
+      "missed_gt_boxes": [],
+      "matched_gt_boxes": []
+    },
+    "coco-000000562197": {
+      "verified": false,
+      "num_gt_persons": 0,
+      "num_small_gt_persons": 0,
+      "num_missed_small_persons": 0,
+      "num_matched_small_persons": 0,
+      "num_preds_above_thresh": 0,
+      "missed_gt_boxes": [],
+      "matched_gt_boxes": []
+    },
+    "coco-000000114871": {
+      "verified": false,
+      "num_gt_persons": 0,
+      "num_small_gt_persons": 0,
+      "num_missed_small_persons": 0,
+      "num_matched_small_persons": 0,
+      "num_preds_above_thresh": 0,
+      "missed_gt_boxes": [],
+      "matched_gt_boxes": []
+    },
+    "coco-000000296224": {
+      "verified": false,
+      "num_gt_persons": 1,
+      "num_small_gt_persons": 0,
+      "num_missed_small_persons": 0,
+      "num_matched_small_persons": 0,
+      "num_preds_above_thresh": 0,
+      "missed_gt_boxes": [],
+      "matched_gt_boxes": []
+    },
+    "coco-000000363188": {
+      "verified": true,
+      "num_gt_persons": 14,
+      "num_small_gt_persons": 2,
+      "num_missed_small_persons": 2,
+      "num_matched_small_persons": 0,
+      "num_preds_above_thresh": 7,
+      "missed_gt_boxes": [
+        {
+          "ann_id": 1325179,
+          "bbox_xywh": [
+            160.65,
+            151.32,
+            8.41,
+            10.14
+          ],
+          "bbox_xyxy": [
+            160.65,
+            151.32,
+            169.06,
+            161.46
+          ],
+          "height_px": 10.14,
+          "area_px2": 55.23,
+          "best_pred_iou": 0.0,
+          "best_pred_score": 0.0
+        },
+        {
+          "ann_id": 1325816,
+          "bbox_xywh": [
+            138.33,
+            155.33,
+            20.73,
+            31.1
+          ],
+          "bbox_xyxy": [
+            138.33,
+            155.33,
+            159.06,
+            186.43
+          ],
+          "height_px": 31.1,
+          "area_px2": 351.88,
+          "best_pred_iou": 0.0,
+          "best_pred_score": 0.0
+        }
+      ],
+      "matched_gt_boxes": []
+    },
+    "coco-000000400803": {
+      "verified": false,
+      "num_gt_persons": 2,
+      "num_small_gt_persons": 0,
+      "num_missed_small_persons": 0,
+      "num_matched_small_persons": 0,
+      "num_preds_above_thresh": 0,
+      "missed_gt_boxes": [],
+      "matched_gt_boxes": []
+    },
+    "coco-000000438269": {
+      "verified": false,
+      "num_gt_persons": 0,
+      "num_small_gt_persons": 0,
+      "num_missed_small_persons": 0,
+      "num_matched_small_persons": 0,
+      "num_preds_above_thresh": 0,
+      "missed_gt_boxes": [],
+      "matched_gt_boxes": []
+    },
+    "coco-000000431140": {
+      "verified": false,
+      "num_gt_persons": 0,
+      "num_small_gt_persons": 0,
+      "num_missed_small_persons": 0,
+      "num_matched_small_persons": 0,
+      "num_preds_above_thresh": 0,
+      "missed_gt_boxes": [],
+      "matched_gt_boxes": []
+    },
+    "coco-000000517523": {
+      "verified": false,
+      "num_gt_persons": 0,
+      "num_small_gt_persons": 0,
+      "num_missed_small_persons": 0,
+      "num_matched_small_persons": 0,
+      "num_preds_above_thresh": 0,
+      "missed_gt_boxes": [],
+      "matched_gt_boxes": []
+    },
+    "coco-000000173033": {
+      "verified": false,
+      "num_gt_persons": 0,
+      "num_small_gt_persons": 0,
+      "num_missed_small_persons": 0,
+      "num_matched_small_persons": 0,
+      "num_preds_above_thresh": 0,
+      "missed_gt_boxes": [],
+      "matched_gt_boxes": []
+    },
+    "coco-000000477227": {
+      "verified": true,
+      "num_gt_persons": 1,
+      "num_small_gt_persons": 1,
+      "num_missed_small_persons": 1,
+      "num_matched_small_persons": 0,
+      "num_preds_above_thresh": 0,
+      "missed_gt_boxes": [
+        {
+          "ann_id": 1697220,
+          "bbox_xywh": [
+            403.06,
+            250.74,
+            6.07,
+            7.7
+          ],
+          "bbox_xyxy": [
+            403.06,
+            250.74,
+            409.13,
+            258.44
+          ],
+          "height_px": 7.7,
+          "area_px2": 33.72,
+          "best_pred_iou": 0.0,
+          "best_pred_score": 0.0
+        }
+      ],
+      "matched_gt_boxes": []
+    },
+    "coco-000000467315": {
+      "verified": false,
+      "num_gt_persons": 1,
+      "num_small_gt_persons": 0,
+      "num_missed_small_persons": 0,
+      "num_matched_small_persons": 0,
+      "num_preds_above_thresh": 0,
+      "missed_gt_boxes": [],
+      "matched_gt_boxes": []
+    },
+    "coco-000000158548": {
+      "verified": true,
+      "num_gt_persons": 14,
+      "num_small_gt_persons": 11,
+      "num_missed_small_persons": 11,
+      "num_matched_small_persons": 0,
+      "num_preds_above_thresh": 0,
+      "missed_gt_boxes": [
+        {
+          "ann_id": 224764,
+          "bbox_xywh": [
+            225.43,
+            190.91,
+            11.35,
+            15.82
+          ],
+          "bbox_xyxy": [
+            225.43,
+            190.91,
+            236.78,
+            206.73
+          ],
+          "height_px": 15.82,
+          "area_px2": 112.86,
+          "best_pred_iou": 0.0,
+          "best_pred_score": 0.0
+        },
+        {
+          "ann_id": 252328,
+          "bbox_xywh": [
+            618.77,
+            185.53,
+            8.13,
+            21.0
+          ],
+          "bbox_xyxy": [
+            618.77,
+            185.53,
+            626.9,
+            206.53
+          ],
+          "height_px": 21.0,
+          "area_px2": 73.93,
+          "best_pred_iou": 0.0,
+          "best_pred_score": 0.0
+        },
+        {
+          "ann_id": 254026,
+          "bbox_xywh": [
+            258.37,
+            191.58,
+            4.16,
+            10.67
+          ],
+          "bbox_xyxy": [
+            258.37,
+            191.58,
+            262.53,
+            202.25
+          ],
+          "height_px": 10.67,
+          "area_px2": 26.84,
+          "best_pred_iou": 0.0,
+          "best_pred_score": 0.0
+        },
+        {
+          "ann_id": 255307,
+          "bbox_xywh": [
+            490.59,
+            186.44,
+            5.4,
+            15.79
+          ],
+          "bbox_xyxy": [
+            490.59,
+            186.44,
+            495.99,
+            202.23
+          ],
+          "height_px": 15.79,
+          "area_px2": 47.96,
+          "best_pred_iou": 0.0,
+          "best_pred_score": 0.0
+        },
+        {
+          "ann_id": 1252937,
+          "bbox_xywh": [
+            251.72,
+            191.56,
+            3.49,
+            8.62
+          ],
+          "bbox_xyxy": [
+            251.72,
+            191.56,
+            255.21,
+            200.18
+          ],
+          "height_px": 8.62,
+          "area_px2": 11.69,
+          "best_pred_iou": 0.0,
+          "best_pred_score": 0.0
+        },
+        {
+          "ann_id": 1684342,
+          "bbox_xywh": [
+            499.2,
+            184.31,
+            6.77,
+            14.89
+          ],
+          "bbox_xyxy": [
+            499.2,
+            184.31,
+            505.97,
+            199.2
+          ],
+          "height_px": 14.89,
+          "area_px2": 58.99,
+          "best_pred_iou": 0.0,
+          "best_pred_score": 0.0
+        },
+        {
+          "ann_id": 1690515,
+          "bbox_xywh": [
+            584.55,
+            182.97,
+            6.52,
+            9.38
+          ],
+          "bbox_xyxy": [
+            584.55,
+            182.97,
+            591.07,
+            192.35
+          ],
+          "height_px": 9.38,
+          "area_px2": 40.4,
+          "best_pred_iou": 0.0,
+          "best_pred_score": 0.0
+        },
+        {
+          "ann_id": 1700566,
+          "bbox_xywh": [
+            589.67,
+            185.68,
+            5.34,
+            10.67
+          ],
+          "bbox_xyxy": [
+            589.67,
+            185.68,
+            595.01,
+            196.35
+          ],
+          "height_px": 10.67,
+          "area_px2": 37.08,
+          "best_pred_iou": 0.0,
+          "best_pred_score": 0.0
+        },
+        {
+          "ann_id": 1704175,
+          "bbox_xywh": [
+            602.21,
+            189.1,
+            7.46,
+            14.92
+          ],
+          "bbox_xyxy": [
+            602.21,
+            189.1,
+            609.67,
+            204.02
+          ],
+          "height_px": 14.92,
+          "area_px2": 59.13,
+          "best_pred_iou": 0.0,
+          "best_pred_score": 0.0
+        },
+        {
+          "ann_id": 1707460,
+          "bbox_xywh": [
+            280.66,
+            191.23,
+            9.39,
+            8.11
+          ],
+          "bbox_xyxy": [
+            280.66,
+            191.23,
+            290.05,
+            199.34
+          ],
+          "height_px": 8.11,
+          "area_px2": 39.3,
+          "best_pred_iou": 0.0,
+          "best_pred_score": 0.0
+        },
+        {
+          "ann_id": 2012742,
+          "bbox_xywh": [
+            513.75,
+            189.02,
+            5.18,
+            13.42
+          ],
+          "bbox_xyxy": [
+            513.75,
+            189.02,
+            518.93,
+            202.44
+          ],
+          "height_px": 13.42,
+          "area_px2": 41.55,
+          "best_pred_iou": 0.0,
+          "best_pred_score": 0.0
+        }
+      ],
+      "matched_gt_boxes": []
+    },
+    "coco-000000047010": {
+      "verified": false,
+      "num_gt_persons": 0,
+      "num_small_gt_persons": 0,
+      "num_missed_small_persons": 0,
+      "num_matched_small_persons": 0,
+      "num_preds_above_thresh": 0,
+      "missed_gt_boxes": [],
+      "matched_gt_boxes": []
+    },
+    "coco-000000410934": {
+      "verified": false,
+      "num_gt_persons": 0,
+      "num_small_gt_persons": 0,
+      "num_missed_small_persons": 0,
+      "num_matched_small_persons": 0,
+      "num_preds_above_thresh": 0,
+      "missed_gt_boxes": [],
+      "matched_gt_boxes": []
+    },
+    "coco-000000418062": {
+      "verified": false,
+      "num_gt_persons": 3,
+      "num_small_gt_persons": 0,
+      "num_missed_small_persons": 0,
+      "num_matched_small_persons": 0,
+      "num_preds_above_thresh": 4,
+      "missed_gt_boxes": [],
+      "matched_gt_boxes": []
+    },
+    "coco-000000298251": {
+      "verified": false,
+      "num_gt_persons": 0,
+      "num_small_gt_persons": 0,
+      "num_missed_small_persons": 0,
+      "num_matched_small_persons": 0,
+      "num_preds_above_thresh": 0,
+      "missed_gt_boxes": [],
+      "matched_gt_boxes": []
+    },
+    "coco-000000450439": {
+      "verified": false,
+      "num_gt_persons": 0,
+      "num_small_gt_persons": 0,
+      "num_missed_small_persons": 0,
+      "num_matched_small_persons": 0,
+      "num_preds_above_thresh": 0,
+      "missed_gt_boxes": [],
+      "matched_gt_boxes": []
+    },
+    "coco-000000029596": {
+      "verified": false,
+      "num_gt_persons": 0,
+      "num_small_gt_persons": 0,
+      "num_missed_small_persons": 0,
+      "num_matched_small_persons": 0,
+      "num_preds_above_thresh": 0,
+      "missed_gt_boxes": [],
+      "matched_gt_boxes": []
+    },
+    "coco-000000058705": {
+      "verified": false,
+      "num_gt_persons": 2,
+      "num_small_gt_persons": 0,
+      "num_missed_small_persons": 0,
+      "num_matched_small_persons": 0,
+      "num_preds_above_thresh": 2,
+      "missed_gt_boxes": [],
+      "matched_gt_boxes": []
+    },
+    "coco-000000152740": {
+      "verified": false,
+      "num_gt_persons": 0,
+      "num_small_gt_persons": 0,
+      "num_missed_small_persons": 0,
+      "num_matched_small_persons": 0,
+      "num_preds_above_thresh": 0,
+      "missed_gt_boxes": [],
+      "matched_gt_boxes": []
+    },
+    "coco-000000493284": {
+      "verified": false,
+      "num_gt_persons": 0,
+      "num_small_gt_persons": 0,
+      "num_missed_small_persons": 0,
+      "num_matched_small_persons": 0,
+      "num_preds_above_thresh": 0,
+      "missed_gt_boxes": [],
+      "matched_gt_boxes": []
+    },
+    "coco-000000458054": {
+      "verified": false,
+      "num_gt_persons": 0,
+      "num_small_gt_persons": 0,
+      "num_missed_small_persons": 0,
+      "num_matched_small_persons": 0,
+      "num_preds_above_thresh": 0,
+      "missed_gt_boxes": [],
+      "matched_gt_boxes": []
+    },
+    "coco-000000353096": {
+      "verified": false,
+      "num_gt_persons": 0,
+      "num_small_gt_persons": 0,
+      "num_missed_small_persons": 0,
+      "num_matched_small_persons": 0,
+      "num_preds_above_thresh": 0,
+      "missed_gt_boxes": [],
+      "matched_gt_boxes": []
+    }
+  }
+}
