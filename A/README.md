@@ -165,10 +165,19 @@ thì top `K = 20` ảnh được chọn (`proposed`) sẽ đạt tỷ lệ ảnh
    ```
    - Đầu ra: `work/dev_ssdlite_preds.json`, `work/dev_verification.json`, `work/seed_error_ids.json`.
    - Kiểm tra nhanh unit test của hàm xác minh độc lập: `python scripts/verify.py`.
-4. **Bước 4 — Xếp hạng `pool` (`baseline`, `proposed`, và phương pháp bổ sung) & mở nhãn xác minh:** *(sẽ bổ sung lệnh chính xác sau khi ghép script Giai đoạn 2 của Người 2 và Giai đoạn 3 của Người 1).*
+4. **Bước 4 — Xếp hạng `pool` không chạm nhãn (`baseline`, `proposed`, bonus 10 seeds & `proposed_lowconf`):**
+   ```bash
+   python scripts/04_rank_pool.py --k 20 --baseline-seed 16 --bonus-num-seeds 10
+   ```
+   - Đầu ra: `work/pool_ssdlite_preds.json`, `work/pool_resnet18_ranking.json`, `work/locked_selections.json` (`pool_gt_accessed: false`), `work/selected_locked_top20.csv`.
+5. **Bước 5 — Mở nhãn GT của `pool`, chấm `verified`, tính chênh lệch điểm phần trăm & vẽ ảnh minh họa CC:**
+   ```bash
+   python scripts/05_verify_pool_and_visualize.py --score-thresh 0.30 --iou-thresh 0.50 --max-height 32.0
+   ```
+   - Đầu ra: `A/evidence/selected.csv`, `A/evidence/figures/fig01..fig06_*.png` (chỉ chọn ảnh `share_allowed=yes` kèm nguồn CC), `work/pool_verification_summary.json`, `work/bonus_selected_verified.csv`.
 
 #### 3. Bước chạy lại khi demo
-- Chạy trực tiếp `python scripts/verify.py` và `python scripts/03_verify_dev.py` (chạy CPU ~10–15 giây) để chứng minh quy trình xác minh `IoU >= 0.50`, `score >= 0.30`, `height < 32 px` và tái tạo chính xác danh sách `work/seed_error_ids.json`.
+- Chạy trực tiếp `python scripts/verify.py`, `python scripts/03_verify_dev.py` và `python scripts/05_verify_pool_and_visualize.py` (chạy CPU ~10–15 giây) để chứng minh quy trình xác minh độc lập `IoU >= 0.50`, `score >= 0.30`, `height < 32 px` và tái tạo chính xác `A/evidence/selected.csv` cùng các ảnh minh họa trong `A/evidence/figures/`.
 
 ### Đối chứng và kết quả
 
