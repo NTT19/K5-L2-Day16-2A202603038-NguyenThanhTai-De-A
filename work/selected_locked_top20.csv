@@ -1,0 +1,61 @@
+method,rank,sample_id,score,detail
+baseline,1,coco-000000351096,,random_sample(seed=16)
+baseline,2,coco-000000446206,,random_sample(seed=16)
+baseline,3,coco-000000455157,,random_sample(seed=16)
+baseline,4,coco-000000219485,,random_sample(seed=16)
+baseline,5,coco-000000386879,,random_sample(seed=16)
+baseline,6,coco-000000182155,,random_sample(seed=16)
+baseline,7,coco-000000417608,,random_sample(seed=16)
+baseline,8,coco-000000009891,,random_sample(seed=16)
+baseline,9,coco-000000382743,,random_sample(seed=16)
+baseline,10,coco-000000201934,,random_sample(seed=16)
+baseline,11,coco-000000186422,,random_sample(seed=16)
+baseline,12,coco-000000179285,,random_sample(seed=16)
+baseline,13,coco-000000014038,,random_sample(seed=16)
+baseline,14,coco-000000236730,,random_sample(seed=16)
+baseline,15,coco-000000253386,,random_sample(seed=16)
+baseline,16,coco-000000295478,,random_sample(seed=16)
+baseline,17,coco-000000119365,,random_sample(seed=16)
+baseline,18,coco-000000567825,,random_sample(seed=16)
+baseline,19,coco-000000263299,,random_sample(seed=16)
+baseline,20,coco-000000024144,,random_sample(seed=16)
+proposed,1,coco-000000416837,0.785777,max_cos=0.7858 (nearest_seed=coco-000000107851)
+proposed,2,coco-000000446206,0.771561,max_cos=0.7716 (nearest_seed=coco-000000477227)
+proposed,3,coco-000000128748,0.756464,max_cos=0.7565 (nearest_seed=coco-000000243989)
+proposed,4,coco-000000474170,0.755105,max_cos=0.7551 (nearest_seed=coco-000000107851)
+proposed,5,coco-000000516804,0.747286,max_cos=0.7473 (nearest_seed=coco-000000138639)
+proposed,6,coco-000000051309,0.743468,max_cos=0.7435 (nearest_seed=coco-000000107851)
+proposed,7,coco-000000412362,0.742787,max_cos=0.7428 (nearest_seed=coco-000000363188)
+proposed,8,coco-000000140556,0.742469,max_cos=0.7425 (nearest_seed=coco-000000243989)
+proposed,9,coco-000000509258,0.736727,max_cos=0.7367 (nearest_seed=coco-000000138639)
+proposed,10,coco-000000561958,0.729586,max_cos=0.7296 (nearest_seed=coco-000000138639)
+proposed,11,coco-000000491683,0.726859,max_cos=0.7269 (nearest_seed=coco-000000107851)
+proposed,12,coco-000000491867,0.722631,max_cos=0.7226 (nearest_seed=coco-000000243989)
+proposed,13,coco-000000207844,0.718258,max_cos=0.7183 (nearest_seed=coco-000000243989)
+proposed,14,coco-000000137246,0.718148,max_cos=0.7181 (nearest_seed=coco-000000243989)
+proposed,15,coco-000000300341,0.718109,max_cos=0.7181 (nearest_seed=coco-000000363188)
+proposed,16,coco-000000491464,0.715409,max_cos=0.7154 (nearest_seed=coco-000000158548)
+proposed,17,coco-000000365521,0.707699,max_cos=0.7077 (nearest_seed=coco-000000243989)
+proposed,18,coco-000000389451,0.707536,max_cos=0.7075 (nearest_seed=coco-000000107851)
+proposed,19,coco-000000020333,0.707308,max_cos=0.7073 (nearest_seed=coco-000000243989)
+proposed,20,coco-000000210299,0.706422,max_cos=0.7064 (nearest_seed=coco-000000243989)
+proposed_lowconf,1,coco-000000057760,0.285715,"tier1_lowconf_h<32: count=158, max_score=0.2857, h=15.9px"
+proposed_lowconf,2,coco-000000532530,0.247098,"tier1_lowconf_h<32: count=62, max_score=0.2471, h=27.4px"
+proposed_lowconf,3,coco-000000561958,0.230403,"tier1_lowconf_h<32: count=54, max_score=0.2304, h=31.1px"
+proposed_lowconf,4,coco-000000207844,0.211110,"tier1_lowconf_h<32: count=58, max_score=0.2111, h=24.9px"
+proposed_lowconf,5,coco-000000539962,0.208919,"tier1_lowconf_h<32: count=24, max_score=0.2089, h=15.4px"
+proposed_lowconf,6,coco-000000458223,0.179182,"tier1_lowconf_h<32: count=54, max_score=0.1792, h=31.0px"
+proposed_lowconf,7,coco-000000309655,0.138465,"tier1_lowconf_h<32: count=67, max_score=0.1385, h=29.3px"
+proposed_lowconf,8,coco-000000389451,0.136432,"tier1_lowconf_h<32: count=33, max_score=0.1364, h=28.5px"
+proposed_lowconf,9,coco-000000418696,0.123554,"tier1_lowconf_h<32: count=1, max_score=0.1236, h=31.4px"
+proposed_lowconf,10,coco-000000451090,0.122718,"tier1_lowconf_h<32: count=25, max_score=0.1227, h=15.4px"
+proposed_lowconf,11,coco-000000254016,0.114350,"tier1_lowconf_h<32: count=6, max_score=0.1143, h=31.9px"
+proposed_lowconf,12,coco-000000042563,0.108032,"tier1_lowconf_h<32: count=23, max_score=0.1080, h=25.2px"
+proposed_lowconf,13,coco-000000078748,0.104417,"tier1_lowconf_h<32: count=8, max_score=0.1044, h=30.1px"
+proposed_lowconf,14,coco-000000477441,0.098869,"tier1_lowconf_h<32: count=62, max_score=0.0989, h=16.2px"
+proposed_lowconf,15,coco-000000137246,0.094490,"tier1_lowconf_h<32: count=18, max_score=0.0945, h=10.9px"
+proposed_lowconf,16,coco-000000365521,0.091767,"tier1_lowconf_h<32: count=8, max_score=0.0918, h=19.8px"
+proposed_lowconf,17,coco-000000450303,0.090368,"tier1_lowconf_h<32: count=9, max_score=0.0904, h=24.9px"
+proposed_lowconf,18,coco-000000491683,0.084154,"tier1_lowconf_h<32: count=68, max_score=0.0842, h=11.1px"
+proposed_lowconf,19,coco-000000054628,0.082505,"tier1_lowconf_h<32: count=5, max_score=0.0825, h=27.7px"
+proposed_lowconf,20,coco-000000569825,0.081914,"tier1_lowconf_h<32: count=4, max_score=0.0819, h=27.7px"
