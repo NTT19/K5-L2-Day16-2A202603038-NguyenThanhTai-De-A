@@ -1,0 +1,1340 @@
+{
+  "coco-000000191672": {
+    "sample_id": "coco-000000191672",
+    "source_item_id": 191672,
+    "file_name": "000000191672.jpg",
+    "width": 640,
+    "height": 428,
+    "person_annotations": [
+      {
+        "ann_id": 480351,
+        "bbox_xywh": [
+          363.56,
+          152.93,
+          118.3,
+          102.91
+        ],
+        "area": 5768.506299999999,
+        "iscrowd": 0
+      }
+    ]
+  },
+  "coco-000000094871": {
+    "sample_id": "coco-000000094871",
+    "source_item_id": 94871,
+    "file_name": "000000094871.jpg",
+    "width": 480,
+    "height": 640,
+    "person_annotations": [
+      {
+        "ann_id": 216213,
+        "bbox_xywh": [
+          280.48,
+          0.51,
+          96.02,
+          142.0
+        ],
+        "area": 10026.622,
+        "iscrowd": 0
+      },
+      {
+        "ann_id": 229783,
+        "bbox_xywh": [
+          0.0,
+          0.0,
+          49.58,
+          161.9
+        ],
+        "area": 3857.1745000000005,
+        "iscrowd": 0
+      },
+      {
+        "ann_id": 253084,
+        "bbox_xywh": [
+          123.08,
+          0.0,
+          162.46,
+          391.38
+        ],
+        "area": 30798.732300000007,
+        "iscrowd": 0
+      },
+      {
+        "ann_id": 1710489,
+        "bbox_xywh": [
+          369.62,
+          73.35,
+          107.86,
+          421.39
+        ],
+        "area": 23571.837250000008,
+        "iscrowd": 0
+      }
+    ]
+  },
+  "coco-000000421834": {
+    "sample_id": "coco-000000421834",
+    "source_item_id": 421834,
+    "file_name": "000000421834.jpg",
+    "width": 640,
+    "height": 457,
+    "person_annotations": []
+  },
+  "coco-000000521601": {
+    "sample_id": "coco-000000521601",
+    "source_item_id": 521601,
+    "file_name": "000000521601.jpg",
+    "width": 640,
+    "height": 480,
+    "person_annotations": []
+  },
+  "coco-000000243989": {
+    "sample_id": "coco-000000243989",
+    "source_item_id": 243989,
+    "file_name": "000000243989.jpg",
+    "width": 500,
+    "height": 438,
+    "person_annotations": [
+      {
+        "ann_id": 479140,
+        "bbox_xywh": [
+          154.76,
+          65.55,
+          218.84,
+          372.45
+        ],
+        "area": 51384.8802,
+        "iscrowd": 0
+      },
+      {
+        "ann_id": 1202595,
+        "bbox_xywh": [
+          0.0,
+          362.3,
+          14.55,
+          33.76
+        ],
+        "area": 284.26425,
+        "iscrowd": 0
+      },
+      {
+        "ann_id": 1291244,
+        "bbox_xywh": [
+          393.72,
+          354.79,
+          77.42,
+          83.21
+        ],
+        "area": 3293.6677499999964,
+        "iscrowd": 0
+      },
+      {
+        "ann_id": 1300189,
+        "bbox_xywh": [
+          83.66,
+          177.17,
+          111.23,
+          255.91
+        ],
+        "area": 8189.011849999997,
+        "iscrowd": 0
+      },
+      {
+        "ann_id": 1736831,
+        "bbox_xywh": [
+          313.56,
+          190.19,
+          133.26,
+          242.03
+        ],
+        "area": 13125.703650000009,
+        "iscrowd": 0
+      },
+      {
+        "ann_id": 1754815,
+        "bbox_xywh": [
+          480.93,
+          332.24,
+          19.07,
+          105.76
+        ],
+        "area": 1263.2858500000004,
+        "iscrowd": 0
+      },
+      {
+        "ann_id": 2003035,
+        "bbox_xywh": [
+          27.53,
+          406.6,
+          55.43,
+          31.4
+        ],
+        "area": 1074.447599999999,
+        "iscrowd": 0
+      }
+    ]
+  },
+  "coco-000000107851": {
+    "sample_id": "coco-000000107851",
+    "source_item_id": 107851,
+    "file_name": "000000107851.jpg",
+    "width": 640,
+    "height": 480,
+    "person_annotations": [
+      {
+        "ann_id": 486079,
+        "bbox_xywh": [
+          391.48,
+          239.06,
+          12.97,
+          14.98
+        ],
+        "area": 106.50774999999996,
+        "iscrowd": 0
+      },
+      {
+        "ann_id": 515734,
+        "bbox_xywh": [
+          225.05,
+          236.0,
+          7.65,
+          12.71
+        ],
+        "area": 61.38969999999994,
+        "iscrowd": 0
+      },
+      {
+        "ann_id": 530285,
+        "bbox_xywh": [
+          317.18,
+          240.18,
+          44.92,
+          83.08
+        ],
+        "area": 1348.0671,
+        "iscrowd": 0
+      },
+      {
+        "ann_id": 552436,
+        "bbox_xywh": [
+          398.25,
+          251.49,
+          15.03,
+          33.43
+        ],
+        "area": 327.32039999999984,
+        "iscrowd": 0
+      },
+      {
+        "ann_id": 1216587,
+        "bbox_xywh": [
+          241.34,
+          240.03,
+          6.67,
+          17.79
+        ],
+        "area": 45.520199999999896,
+        "iscrowd": 0
+      },
+      {
+        "ann_id": 1728701,
+        "bbox_xywh": [
+          357.47,
+          240.54,
+          49.05,
+          90.67
+        ],
+        "area": 2093.1949500000014,
+        "iscrowd": 0
+      },
+      {
+        "ann_id": 1754406,
+        "bbox_xywh": [
+          216.24,
+          233.68,
+          10.95,
+          18.2
+        ],
+        "area": 82.50974999999997,
+        "iscrowd": 0
+      },
+      {
+        "ann_id": 2016276,
+        "bbox_xywh": [
+          37.51,
+          227.14,
+          24.93,
+          39.74
+        ],
+        "area": 361.4691999999999,
+        "iscrowd": 0
+      },
+      {
+        "ann_id": 2026046,
+        "bbox_xywh": [
+          16.33,
+          228.51,
+          14.78,
+          31.95
+        ],
+        "area": 316.1844999999999,
+        "iscrowd": 0
+      },
+      {
+        "ann_id": 2029272,
+        "bbox_xywh": [
+          30.39,
+          229.92,
+          11.18,
+          20.21
+        ],
+        "area": 116.26090000000005,
+        "iscrowd": 0
+      },
+      {
+        "ann_id": 2032015,
+        "bbox_xywh": [
+          414.14,
+          255.63,
+          22.68,
+          45.83
+        ],
+        "area": 450.0299000000007,
+        "iscrowd": 0
+      },
+      {
+        "ann_id": 2032750,
+        "bbox_xywh": [
+          408.28,
+          252.63,
+          11.46,
+          17.18
+        ],
+        "area": 87.52600000000027,
+        "iscrowd": 0
+      },
+      {
+        "ann_id": 2033734,
+        "bbox_xywh": [
+          231.36,
+          234.32,
+          8.64,
+          17.07
+        ],
+        "area": 63.54070000000001,
+        "iscrowd": 0
+      },
+      {
+        "ann_id": 900100107851,
+        "bbox_xywh": [
+          328,
+          238,
+          95,
+          28
+        ],
+        "area": 1123,
+        "iscrowd": 1
+      }
+    ]
+  },
+  "coco-000000352618": {
+    "sample_id": "coco-000000352618",
+    "source_item_id": 352618,
+    "file_name": "000000352618.jpg",
+    "width": 640,
+    "height": 426,
+    "person_annotations": []
+  },
+  "coco-000000554579": {
+    "sample_id": "coco-000000554579",
+    "source_item_id": 554579,
+    "file_name": "000000554579.jpg",
+    "width": 494,
+    "height": 640,
+    "person_annotations": [
+      {
+        "ann_id": 196172,
+        "bbox_xywh": [
+          0.0,
+          58.84,
+          193.29,
+          493.96
+        ],
+        "area": 50538.393050000006,
+        "iscrowd": 0
+      },
+      {
+        "ann_id": 232781,
+        "bbox_xywh": [
+          170.76,
+          69.05,
+          163.59,
+          370.22
+        ],
+        "area": 34210.9309,
+        "iscrowd": 0
+      },
+      {
+        "ann_id": 234974,
+        "bbox_xywh": [
+          303.46,
+          83.42,
+          184.09,
+          319.28
+        ],
+        "area": 34941.265349999994,
+        "iscrowd": 0
+      }
+    ]
+  },
+  "coco-000000189451": {
+    "sample_id": "coco-000000189451",
+    "source_item_id": 189451,
+    "file_name": "000000189451.jpg",
+    "width": 640,
+    "height": 427,
+    "person_annotations": []
+  },
+  "coco-000000311883": {
+    "sample_id": "coco-000000311883",
+    "source_item_id": 311883,
+    "file_name": "000000311883.jpg",
+    "width": 640,
+    "height": 289,
+    "person_annotations": []
+  },
+  "coco-000000349184": {
+    "sample_id": "coco-000000349184",
+    "source_item_id": 349184,
+    "file_name": "000000349184.jpg",
+    "width": 428,
+    "height": 640,
+    "person_annotations": [
+      {
+        "ann_id": 512854,
+        "bbox_xywh": [
+          18.74,
+          126.13,
+          175.85,
+          442.52
+        ],
+        "area": 16210.13995,
+        "iscrowd": 0
+      },
+      {
+        "ann_id": 535480,
+        "bbox_xywh": [
+          168.34,
+          194.48,
+          23.06,
+          36.35
+        ],
+        "area": 401.8369,
+        "iscrowd": 0
+      },
+      {
+        "ann_id": 543520,
+        "bbox_xywh": [
+          399.34,
+          202.6,
+          11.21,
+          32.78
+        ],
+        "area": 212.6566500000003,
+        "iscrowd": 0
+      },
+      {
+        "ann_id": 1677702,
+        "bbox_xywh": [
+          369.98,
+          200.69,
+          18.53,
+          35.7
+        ],
+        "area": 297.74369999999976,
+        "iscrowd": 0
+      },
+      {
+        "ann_id": 1693067,
+        "bbox_xywh": [
+          350.42,
+          202.49,
+          19.74,
+          31.0
+        ],
+        "area": 346.0015500000001,
+        "iscrowd": 0
+      },
+      {
+        "ann_id": 1711017,
+        "bbox_xywh": [
+          204.29,
+          195.82,
+          25.31,
+          36.2
+        ],
+        "area": 655.3417500000002,
+        "iscrowd": 0
+      },
+      {
+        "ann_id": 2161376,
+        "bbox_xywh": [
+          384.94,
+          211.16,
+          12.51,
+          25.56
+        ],
+        "area": 204.23254999999986,
+        "iscrowd": 0
+      }
+    ]
+  },
+  "coco-000000219283": {
+    "sample_id": "coco-000000219283",
+    "source_item_id": 219283,
+    "file_name": "000000219283.jpg",
+    "width": 500,
+    "height": 500,
+    "person_annotations": []
+  },
+  "coco-000000341973": {
+    "sample_id": "coco-000000341973",
+    "source_item_id": 341973,
+    "file_name": "000000341973.jpg",
+    "width": 500,
+    "height": 375,
+    "person_annotations": [
+      {
+        "ann_id": 474975,
+        "bbox_xywh": [
+          229.54,
+          48.49,
+          270.46,
+          322.03
+        ],
+        "area": 54423.52495000001,
+        "iscrowd": 0
+      },
+      {
+        "ann_id": 2166307,
+        "bbox_xywh": [
+          53.57,
+          124.68,
+          248.38,
+          243.5
+        ],
+        "area": 43152.3581,
+        "iscrowd": 0
+      }
+    ]
+  },
+  "coco-000000138639": {
+    "sample_id": "coco-000000138639",
+    "source_item_id": 138639,
+    "file_name": "000000138639.jpg",
+    "width": 640,
+    "height": 480,
+    "person_annotations": [
+      {
+        "ann_id": 1207373,
+        "bbox_xywh": [
+          400.19,
+          324.91,
+          46.46,
+          137.51
+        ],
+        "area": 3016.553099999998,
+        "iscrowd": 0
+      },
+      {
+        "ann_id": 1218554,
+        "bbox_xywh": [
+          568.93,
+          327.47,
+          69.39,
+          152.49
+        ],
+        "area": 6233.337850000004,
+        "iscrowd": 0
+      },
+      {
+        "ann_id": 1236166,
+        "bbox_xywh": [
+          103.83,
+          317.24,
+          16.76,
+          25.75
+        ],
+        "area": 184.27975000000023,
+        "iscrowd": 0
+      },
+      {
+        "ann_id": 1239512,
+        "bbox_xywh": [
+          134.77,
+          319.38,
+          54.14,
+          82.31
+        ],
+        "area": 2206.939899999999,
+        "iscrowd": 0
+      },
+      {
+        "ann_id": 1250467,
+        "bbox_xywh": [
+          165.57,
+          317.4,
+          10.03,
+          13.31
+        ],
+        "area": 82.73185,
+        "iscrowd": 0
+      },
+      {
+        "ann_id": 1272737,
+        "bbox_xywh": [
+          187.55,
+          313.72,
+          8.84,
+          18.53
+        ],
+        "area": 106.00574999999985,
+        "iscrowd": 0
+      },
+      {
+        "ann_id": 1291953,
+        "bbox_xywh": [
+          290.93,
+          315.8,
+          7.96,
+          24.13
+        ],
+        "area": 138.69544999999985,
+        "iscrowd": 0
+      },
+      {
+        "ann_id": 1310946,
+        "bbox_xywh": [
+          211.02,
+          314.01,
+          8.36,
+          19.57
+        ],
+        "area": 113.56805000000003,
+        "iscrowd": 0
+      },
+      {
+        "ann_id": 1312795,
+        "bbox_xywh": [
+          195.95,
+          313.19,
+          13.9,
+          24.13
+        ],
+        "area": 150.7558499999999,
+        "iscrowd": 0
+      },
+      {
+        "ann_id": 1700112,
+        "bbox_xywh": [
+          69.59,
+          304.34,
+          5.42,
+          16.71
+        ],
+        "area": 60.869950000000095,
+        "iscrowd": 0
+      },
+      {
+        "ann_id": 1700927,
+        "bbox_xywh": [
+          59.9,
+          303.58,
+          6.57,
+          20.14
+        ],
+        "area": 77.2906499999999,
+        "iscrowd": 0
+      },
+      {
+        "ann_id": 2029391,
+        "bbox_xywh": [
+          33.26,
+          308.11,
+          20.78,
+          31.18
+        ],
+        "area": 311.24550000000005,
+        "iscrowd": 0
+      },
+      {
+        "ann_id": 2150858,
+        "bbox_xywh": [
+          80.76,
+          303.22,
+          7.36,
+          20.04
+        ],
+        "area": 94.8722000000001,
+        "iscrowd": 0
+      },
+      {
+        "ann_id": 900100138639,
+        "bbox_xywh": [
+          0,
+          252,
+          631,
+          107
+        ],
+        "area": 5905,
+        "iscrowd": 1
+      }
+    ]
+  },
+  "coco-000000314541": {
+    "sample_id": "coco-000000314541",
+    "source_item_id": 314541,
+    "file_name": "000000314541.jpg",
+    "width": 640,
+    "height": 425,
+    "person_annotations": []
+  },
+  "coco-000000186980": {
+    "sample_id": "coco-000000186980",
+    "source_item_id": 186980,
+    "file_name": "000000186980.jpg",
+    "width": 457,
+    "height": 640,
+    "person_annotations": []
+  },
+  "coco-000000544444": {
+    "sample_id": "coco-000000544444",
+    "source_item_id": 544444,
+    "file_name": "000000544444.jpg",
+    "width": 427,
+    "height": 640,
+    "person_annotations": [
+      {
+        "ann_id": 499548,
+        "bbox_xywh": [
+          126.09,
+          260.04,
+          236.48,
+          257.35
+        ],
+        "area": 26147.525550000002,
+        "iscrowd": 0
+      }
+    ]
+  },
+  "coco-000000562197": {
+    "sample_id": "coco-000000562197",
+    "source_item_id": 562197,
+    "file_name": "000000562197.jpg",
+    "width": 640,
+    "height": 640,
+    "person_annotations": []
+  },
+  "coco-000000114871": {
+    "sample_id": "coco-000000114871",
+    "source_item_id": 114871,
+    "file_name": "000000114871.jpg",
+    "width": 640,
+    "height": 427,
+    "person_annotations": []
+  },
+  "coco-000000296224": {
+    "sample_id": "coco-000000296224",
+    "source_item_id": 296224,
+    "file_name": "000000296224.jpg",
+    "width": 640,
+    "height": 480,
+    "person_annotations": [
+      {
+        "ann_id": 1740895,
+        "bbox_xywh": [
+          332.76,
+          197.13,
+          79.7,
+          56.49
+        ],
+        "area": 2759.4847,
+        "iscrowd": 0
+      }
+    ]
+  },
+  "coco-000000363188": {
+    "sample_id": "coco-000000363188",
+    "source_item_id": 363188,
+    "file_name": "000000363188.jpg",
+    "width": 640,
+    "height": 425,
+    "person_annotations": [
+      {
+        "ann_id": 1223775,
+        "bbox_xywh": [
+          191.01,
+          135.62,
+          150.9,
+          289.38
+        ],
+        "area": 29471.352600000006,
+        "iscrowd": 0
+      },
+      {
+        "ann_id": 1224834,
+        "bbox_xywh": [
+          308.48,
+          102.19,
+          270.28,
+          318.03
+        ],
+        "area": 54138.69465,
+        "iscrowd": 0
+      },
+      {
+        "ann_id": 1228344,
+        "bbox_xywh": [
+          325.73,
+          157.19,
+          73.92,
+          124.61
+        ],
+        "area": 3476.7039999999997,
+        "iscrowd": 0
+      },
+      {
+        "ann_id": 1270177,
+        "bbox_xywh": [
+          0.0,
+          186.24,
+          208.2,
+          232.07
+        ],
+        "area": 30487.7615,
+        "iscrowd": 0
+      },
+      {
+        "ann_id": 1288122,
+        "bbox_xywh": [
+          0.0,
+          138.32,
+          118.43,
+          281.75
+        ],
+        "area": 10618.458799999999,
+        "iscrowd": 0
+      },
+      {
+        "ann_id": 1293702,
+        "bbox_xywh": [
+          173.89,
+          156.31,
+          53.62,
+          84.39
+        ],
+        "area": 2167.3282,
+        "iscrowd": 0
+      },
+      {
+        "ann_id": 1294954,
+        "bbox_xywh": [
+          115.27,
+          154.89,
+          30.66,
+          38.79
+        ],
+        "area": 684.50935,
+        "iscrowd": 0
+      },
+      {
+        "ann_id": 1314680,
+        "bbox_xywh": [
+          97.43,
+          166.5,
+          28.46,
+          46.08
+        ],
+        "area": 790.9121,
+        "iscrowd": 0
+      },
+      {
+        "ann_id": 1315143,
+        "bbox_xywh": [
+          152.53,
+          155.85,
+          38.55,
+          37.21
+        ],
+        "area": 626.3355999999997,
+        "iscrowd": 0
+      },
+      {
+        "ann_id": 1316886,
+        "bbox_xywh": [
+          0.0,
+          175.42,
+          34.4,
+          77.54
+        ],
+        "area": 1166.8476500000008,
+        "iscrowd": 0
+      },
+      {
+        "ann_id": 1325179,
+        "bbox_xywh": [
+          160.65,
+          151.32,
+          8.41,
+          10.14
+        ],
+        "area": 55.231050000000096,
+        "iscrowd": 0
+      },
+      {
+        "ann_id": 1325816,
+        "bbox_xywh": [
+          138.33,
+          155.33,
+          20.73,
+          31.1
+        ],
+        "area": 351.87564999999995,
+        "iscrowd": 0
+      },
+      {
+        "ann_id": 2026890,
+        "bbox_xywh": [
+          80.77,
+          158.46,
+          23.14,
+          45.34
+        ],
+        "area": 600.5202,
+        "iscrowd": 0
+      },
+      {
+        "ann_id": 900100363188,
+        "bbox_xywh": [
+          0,
+          129,
+          305,
+          115
+        ],
+        "area": 4293,
+        "iscrowd": 1
+      }
+    ]
+  },
+  "coco-000000400803": {
+    "sample_id": "coco-000000400803",
+    "source_item_id": 400803,
+    "file_name": "000000400803.jpg",
+    "width": 640,
+    "height": 427,
+    "person_annotations": [
+      {
+        "ann_id": 1254287,
+        "bbox_xywh": [
+          218.67,
+          271.6,
+          20.24,
+          45.84
+        ],
+        "area": 590.10415,
+        "iscrowd": 0
+      },
+      {
+        "ann_id": 2166308,
+        "bbox_xywh": [
+          175.55,
+          259.38,
+          51.91,
+          62.82
+        ],
+        "area": 1586.6920000000005,
+        "iscrowd": 0
+      }
+    ]
+  },
+  "coco-000000438269": {
+    "sample_id": "coco-000000438269",
+    "source_item_id": 438269,
+    "file_name": "000000438269.jpg",
+    "width": 429,
+    "height": 640,
+    "person_annotations": []
+  },
+  "coco-000000431140": {
+    "sample_id": "coco-000000431140",
+    "source_item_id": 431140,
+    "file_name": "000000431140.jpg",
+    "width": 640,
+    "height": 480,
+    "person_annotations": []
+  },
+  "coco-000000517523": {
+    "sample_id": "coco-000000517523",
+    "source_item_id": 517523,
+    "file_name": "000000517523.jpg",
+    "width": 640,
+    "height": 435,
+    "person_annotations": []
+  },
+  "coco-000000173033": {
+    "sample_id": "coco-000000173033",
+    "source_item_id": 173033,
+    "file_name": "000000173033.jpg",
+    "width": 480,
+    "height": 640,
+    "person_annotations": []
+  },
+  "coco-000000477227": {
+    "sample_id": "coco-000000477227",
+    "source_item_id": 477227,
+    "file_name": "000000477227.jpg",
+    "width": 640,
+    "height": 427,
+    "person_annotations": [
+      {
+        "ann_id": 1697220,
+        "bbox_xywh": [
+          403.06,
+          250.74,
+          6.07,
+          7.7
+        ],
+        "area": 33.71790000000011,
+        "iscrowd": 0
+      }
+    ]
+  },
+  "coco-000000467315": {
+    "sample_id": "coco-000000467315",
+    "source_item_id": 467315,
+    "file_name": "000000467315.jpg",
+    "width": 640,
+    "height": 426,
+    "person_annotations": [
+      {
+        "ann_id": 193571,
+        "bbox_xywh": [
+          206.64,
+          101.29,
+          46.79,
+          85.4
+        ],
+        "area": 2074.0865000000003,
+        "iscrowd": 0
+      }
+    ]
+  },
+  "coco-000000158548": {
+    "sample_id": "coco-000000158548",
+    "source_item_id": 158548,
+    "file_name": "000000158548.jpg",
+    "width": 640,
+    "height": 482,
+    "person_annotations": [
+      {
+        "ann_id": 191516,
+        "bbox_xywh": [
+          529.78,
+          180.73,
+          45.08,
+          78.77
+        ],
+        "area": 1164.857500000001,
+        "iscrowd": 0
+      },
+      {
+        "ann_id": 200919,
+        "bbox_xywh": [
+          208.46,
+          182.62,
+          14.05,
+          41.14
+        ],
+        "area": 314.2636500000001,
+        "iscrowd": 0
+      },
+      {
+        "ann_id": 224764,
+        "bbox_xywh": [
+          225.43,
+          190.91,
+          11.35,
+          15.82
+        ],
+        "area": 112.85520000000004,
+        "iscrowd": 0
+      },
+      {
+        "ann_id": 252328,
+        "bbox_xywh": [
+          618.77,
+          185.53,
+          8.13,
+          21.0
+        ],
+        "area": 73.92879999999994,
+        "iscrowd": 0
+      },
+      {
+        "ann_id": 254026,
+        "bbox_xywh": [
+          258.37,
+          191.58,
+          4.16,
+          10.67
+        ],
+        "area": 26.836549999999924,
+        "iscrowd": 0
+      },
+      {
+        "ann_id": 255307,
+        "bbox_xywh": [
+          490.59,
+          186.44,
+          5.4,
+          15.79
+        ],
+        "area": 47.9645000000001,
+        "iscrowd": 0
+      },
+      {
+        "ann_id": 1252937,
+        "bbox_xywh": [
+          251.72,
+          191.56,
+          3.49,
+          8.62
+        ],
+        "area": 11.687099999999955,
+        "iscrowd": 0
+      },
+      {
+        "ann_id": 1684342,
+        "bbox_xywh": [
+          499.2,
+          184.31,
+          6.77,
+          14.89
+        ],
+        "area": 58.98804999999994,
+        "iscrowd": 0
+      },
+      {
+        "ann_id": 1690515,
+        "bbox_xywh": [
+          584.55,
+          182.97,
+          6.52,
+          9.38
+        ],
+        "area": 40.40095000000007,
+        "iscrowd": 0
+      },
+      {
+        "ann_id": 1700566,
+        "bbox_xywh": [
+          589.67,
+          185.68,
+          5.34,
+          10.67
+        ],
+        "area": 37.07884999999981,
+        "iscrowd": 0
+      },
+      {
+        "ann_id": 1704175,
+        "bbox_xywh": [
+          602.21,
+          189.1,
+          7.46,
+          14.92
+        ],
+        "area": 59.13185000000026,
+        "iscrowd": 0
+      },
+      {
+        "ann_id": 1707460,
+        "bbox_xywh": [
+          280.66,
+          191.23,
+          9.39,
+          8.11
+        ],
+        "area": 39.298150000000014,
+        "iscrowd": 0
+      },
+      {
+        "ann_id": 2012742,
+        "bbox_xywh": [
+          513.75,
+          189.02,
+          5.18,
+          13.42
+        ],
+        "area": 41.54574999999977,
+        "iscrowd": 0
+      },
+      {
+        "ann_id": 900100158548,
+        "bbox_xywh": [
+          489,
+          174,
+          150,
+          37
+        ],
+        "area": 3378,
+        "iscrowd": 1
+      }
+    ]
+  },
+  "coco-000000047010": {
+    "sample_id": "coco-000000047010",
+    "source_item_id": 47010,
+    "file_name": "000000047010.jpg",
+    "width": 640,
+    "height": 480,
+    "person_annotations": []
+  },
+  "coco-000000410934": {
+    "sample_id": "coco-000000410934",
+    "source_item_id": 410934,
+    "file_name": "000000410934.jpg",
+    "width": 640,
+    "height": 480,
+    "person_annotations": []
+  },
+  "coco-000000418062": {
+    "sample_id": "coco-000000418062",
+    "source_item_id": 418062,
+    "file_name": "000000418062.jpg",
+    "width": 427,
+    "height": 640,
+    "person_annotations": [
+      {
+        "ann_id": 472132,
+        "bbox_xywh": [
+          186.97,
+          176.46,
+          240.03,
+          453.03
+        ],
+        "area": 79310.65615000001,
+        "iscrowd": 0
+      },
+      {
+        "ann_id": 512847,
+        "bbox_xywh": [
+          0.0,
+          153.89,
+          195.6,
+          473.17
+        ],
+        "area": 73174.51835000001,
+        "iscrowd": 0
+      },
+      {
+        "ann_id": 1742183,
+        "bbox_xywh": [
+          335.65,
+          178.58,
+          91.35,
+          141.33
+        ],
+        "area": 4287.535649999999,
+        "iscrowd": 0
+      }
+    ]
+  },
+  "coco-000000298251": {
+    "sample_id": "coco-000000298251",
+    "source_item_id": 298251,
+    "file_name": "000000298251.jpg",
+    "width": 640,
+    "height": 159,
+    "person_annotations": []
+  },
+  "coco-000000450439": {
+    "sample_id": "coco-000000450439",
+    "source_item_id": 450439,
+    "file_name": "000000450439.jpg",
+    "width": 500,
+    "height": 234,
+    "person_annotations": []
+  },
+  "coco-000000029596": {
+    "sample_id": "coco-000000029596",
+    "source_item_id": 29596,
+    "file_name": "000000029596.jpg",
+    "width": 640,
+    "height": 428,
+    "person_annotations": []
+  },
+  "coco-000000058705": {
+    "sample_id": "coco-000000058705",
+    "source_item_id": 58705,
+    "file_name": "000000058705.jpg",
+    "width": 640,
+    "height": 482,
+    "person_annotations": [
+      {
+        "ann_id": 493157,
+        "bbox_xywh": [
+          1.08,
+          102.9,
+          294.62,
+          372.6
+        ],
+        "area": 78786.65599999997,
+        "iscrowd": 0
+      },
+      {
+        "ann_id": 498835,
+        "bbox_xywh": [
+          249.16,
+          118.32,
+          390.84,
+          354.7
+        ],
+        "area": 76290.98350000002,
+        "iscrowd": 0
+      }
+    ]
+  },
+  "coco-000000152740": {
+    "sample_id": "coco-000000152740",
+    "source_item_id": 152740,
+    "file_name": "000000152740.jpg",
+    "width": 640,
+    "height": 331,
+    "person_annotations": []
+  },
+  "coco-000000493284": {
+    "sample_id": "coco-000000493284",
+    "source_item_id": 493284,
+    "file_name": "000000493284.jpg",
+    "width": 640,
+    "height": 427,
+    "person_annotations": []
+  },
+  "coco-000000458054": {
+    "sample_id": "coco-000000458054",
+    "source_item_id": 458054,
+    "file_name": "000000458054.jpg",
+    "width": 640,
+    "height": 426,
+    "person_annotations": []
+  },
+  "coco-000000353096": {
+    "sample_id": "coco-000000353096",
+    "source_item_id": 353096,
+    "file_name": "000000353096.jpg",
+    "width": 500,
+    "height": 344,
+    "person_annotations": []
+  }
+}
