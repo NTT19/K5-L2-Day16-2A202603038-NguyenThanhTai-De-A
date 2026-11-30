@@ -78,7 +78,10 @@ Kết quả ví dụ: đối chứng 0/2, cách của nhóm 1/2, chênh lệch *
 
 ## Khung báo cáo nộp bài
 
-Điền nội dung thật dưới từng mục sau.
+- **Nhóm:** `36` · **Đề:** Track A (`day16-codex-v1`)
+- **Thành viên:**
+  - **Người 1:** Phạm Hữu Hưng (`2A202603087`) — Dữ liệu, Quyền & Kiểm chứng
+  - **Người 2:** Nguyễn Thành Tài (`2A202603038`) — Nghiên cứu, Thuật toán & Phân tích lỗi
 
 ### Vấn đề và nghiên cứu
 
@@ -147,12 +150,12 @@ thì top `K = 20` ảnh được chọn (`proposed`) sẽ đạt tỷ lệ ảnh
   python -m pip install -U pip
   python -m pip install torch torchvision pillow matplotlib
   ```
-- Danh sách phiên bản chính xác được lưu trong `requirements.txt` (cập nhật sau khi hoàn tất chạy thử nghiệm cuối).
+- Danh sách phiên bản thư viện chính xác đã được khóa trong `requirements.txt` (cài nhanh bằng `python -m pip install -r requirements.txt`).
 
 #### 2. Thứ tự chạy lại toàn bộ pipeline
 1. **Bước 1 — Tải 200 ảnh COCO 2017 val, kiểm quyền và chia tập `dev`/`pool`:**
    ```bash
-   python scripts/01_prepare_data.py --seed 16 --num-dev 40 --num-pool 160 --checked-by "Nguoi-1 (hungtun)"
+   python scripts/01_prepare_data.py --seed 16 --num-dev 40 --num-pool 160 --checked-by "Phạm Hữu Hưng-2A202603087"
    ```
    - Đầu ra: `A/data_manifest.csv`, `work/dev_gt.json`, `work/pool_metadata.csv`, `locked/pool_gt_LOCKED.json` (khóa riêng) và ảnh lưu cục bộ tại `data_local/images/`.
 2. **Bước 2 — Kiểm tra mô hình (`smoke test` 5 ảnh `dev`):**
@@ -242,4 +245,26 @@ Trong `16/20` ảnh `proposed` chọn nhầm (`verified = false`), phân tích n
 
 ### Demo và đóng góp
 
-[Ghi mỗi thành viên làm gì, bước đã demo và lời giải thích một ca sai. Nếu có thử thách bổ sung, dẫn tới phần minh chứng.]
+#### 1. Đóng góp của từng thành viên (Nhóm 36)
+- **Người 1 (`Phạm Hữu Hưng-2A202603087`) — Dữ liệu, Quyền & Kiểm chứng:**
+  - Tải `200` ảnh `COCO 2017 Validation` (`seed=16`), kiểm tra URL giấy phép Creative Commons từng ảnh (`132` ảnh `share_allowed=yes`, `68` ảnh `NoDerivs` `share_allowed=no`), xuất `A/data_manifest.csv` (`16` cột, UTF-8) và tách cứng `dev` (`40` ảnh) / `pool` (`160` ảnh không nhãn) kèm khóa riêng `locked/pool_gt_LOCKED.json` (`scripts/01_prepare_data.py`).
+  - Xây dựng hàm xác minh độc lập `scripts/verify.py` và chạy xác minh tập `dev` (`scripts/03_verify_dev.py`) để xuất `7` ảnh lỗi hạt giống `work/seed_error_ids.json`.
+  - Mở nhãn `pool` sau khi khóa danh sách (`scripts/05_verify_pool_and_visualize.py`), xuất `A/evidence/selected.csv`, `work/pool_verification_summary.json`, `work/bonus_selected_verified.csv`, vẽ `6` biểu đồ/ảnh minh họa tuân thủ quyền CC (`evidence/figures/fig01..fig06_*.png`), tạo `requirements.txt`, điền `A/submission.json` và viết mục **Dữ liệu và quyền sử dụng** + **Cài đặt và chạy lại**.
+- **Người 2 (`Nguyễn Thành Tài-2A202603038`) — Nghiên cứu, Thuật toán & Phân tích lỗi:**
+  - Đọc và tổng hợp 4 tài liệu gốc (`[R19]` COCO, `[R26]` Torchvision `SSDlite320`, `[R27]` `ResNet18`, `[R10]` FiftyOne Similarity Search).
+  - Xây dựng module mô hình tái sử dụng `scripts/models.py` và kiểm thử chạy mượt trên `5` ảnh `dev` (`scripts/02_smoke_test_models.py`).
+  - Viết và chạy pipeline xếp hạng không chạm nhãn `scripts/04_rank_pool.py` cho cả `baseline` (`seed=16` + bonus `10 seeds 16–25`), `proposed` (`ResNet18` max cosine similarity) và phương pháp bonus `proposed_lowconf`, khóa danh sách top `K=20` tại `work/locked_selections.json` và `work/selected_locked_top20.csv`.
+  - Viết các mục **Vấn đề và nghiên cứu**, **Đối chứng và kết quả**, **Phân tích lỗi và bước tiếp theo** và hoàn thiện rà soát cuối.
+
+#### 2. Kịch bản Demo và lời giải thích ca sai
+- **Phần Người 1 (`Phạm Hữu Hưng-2A202603087` — tái lập & quyền dữ liệu):**
+  - Trình bày quy tắc tách cứng `dev`/`pool`, cơ chế khóa `locked/pool_gt_LOCKED.json` chống rò rỉ nhãn và cách lọc giấy phép CC (`NoDerivs` → `share_allowed=no`).
+  - Chạy lại trực tiếp `python scripts/verify.py`, `python scripts/03_verify_dev.py` và `python scripts/05_verify_pool_and_visualize.py` (chạy CPU ~10–15 giây) để tái lập bảng `A/evidence/selected.csv` và các hình minh họa.
+- **Phần Người 2 (`Nguyễn Thành Tài-2A202603038` — thuật toán, đối chứng & phân tích 1 ca sai):**
+  - Chạy lại bước xếp hạng tất định `python scripts/04_rank_pool.py --reuse-pool-preds` (~12 giây trên CPU) để chứng minh không đọc nhãn `pool` và tái lập chính xác top `K=20`.
+  - Trình bày kết quả đối chứng (`baseline`: `1/20 = 5.0%`; `proposed`: `4/20 = 20.0%`, **+15.0 pp**; bonus `proposed_lowconf`: `8/20 = 40.0%`, **+35.0 pp**).
+  - **Giải thích 1 ca sai tiêu biểu khi demo — `coco-000000416837` (`proposed #1`, `verified=false`, `evidence/figures/fig04_verified_false_coco-000000416837.png`):** Dù xếp hạng #1 theo `ResNet18` (`cos = 0.7858`), ảnh thực tế chỉ có một con bò trên sườn đồi cỏ xanh (`0` người). Nguyên nhân là ảnh hạt giống gần nhất `coco-000000107851` (người nhỏ cưỡi voi) cũng có nền cỏ xanh + cây cối + động vật lớn chiếm >95% khung hình, nên Global Average Pooling của `ResNet18` bị **nhiễu nền toàn cảnh (background dominance)** áp đảo tín hiệu người nhỏ `< 32 px`. Khi chuyển sang tín hiệu cục bộ (`proposed_lowconf`), ca sai này bị loại hoàn toàn (`0` box `person` tin cậy thấp).
+
+#### 3. Minh chứng thử thách bổ sung
+- **Thử thách 1 — Đánh giá độ ổn định `baseline` trên 10 seeds (`16–25`):** Danh sách 10 seeds lưu tại `work/locked_selections.json` (`baseline_multi_seed`), kết quả chấm chi tiết lưu tại `work/pool_verification_summary.json` (`bonus_baseline_10_seeds`: trung bình `1.20/20 = 6.0% ± 5.68 pp`, min `0/20`, max `3/20`) và hiển thị thanh sai số trên `evidence/figures/fig06_method_comparison.png`.
+- **Thử thách 2 — Phương pháp đề xuất số 2 không dùng nhãn `pool` (`proposed_lowconf`):** Cài đặt trong `scripts/04_rank_pool.py`, kết quả xác minh từng ảnh lưu tại `work/bonus_selected_verified.csv` (`8/20 = 40.0%`, **+35.0 pp** vs `baseline seed=16`, **+20.0 pp** vs `proposed`, thu hồi `44/56 = 78.6%` tổng số hộp người nhỏ bị bỏ sót) và so sánh trực quan trên `evidence/figures/fig06_method_comparison.png`.

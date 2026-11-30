@@ -1,5 +1,5 @@
 {
-  "locked_at_utc": "2026-11-30T16:46:05.070779+00:00",
+  "locked_at_utc": "2026-11-30T17:11:45.888983+00:00",
   "pool_gt_accessed": false,
   "k": 20,
   "num_pool": 160,
@@ -26,9 +26,9 @@
     25
   ],
   "timing_sec": {
-    "resnet18_embed": 11.59,
-    "ssdlite320_pool_infer": 27.205,
-    "total": 69.427
+    "resnet18_embed": 7.21,
+    "ssdlite320_pool_infer": 0.0,
+    "total": 7.313
   },
   "lowconf_tier_counts_pool": {
     "1": 50,

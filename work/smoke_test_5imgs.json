@@ -9,10 +9,10 @@
   ],
   "score_threshold": 0.3,
   "timing_sec": {
-    "ssdlite320_load": 1.956,
-    "ssdlite320_infer": 1.44,
-    "resnet18_load": 5.439,
-    "resnet18_embed": 0.594
+    "ssdlite320_load": 0.176,
+    "ssdlite320_infer": 0.316,
+    "resnet18_load": 0.18,
+    "resnet18_embed": 0.146
   },
   "embedding_shape": [
     5,
