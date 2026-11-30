@@ -181,11 +181,64 @@ thì top `K = 20` ảnh được chọn (`proposed`) sẽ đạt tỷ lệ ảnh
 
 ### Đối chứng và kết quả
 
-[Nêu đối chứng, điều kiện so sánh, bảng kết quả, đơn vị đếm và đường dẫn tới bằng chứng. Ghi tử số và mẫu số với các tỷ lệ.]
+#### 1. Điều kiện so sánh và đơn vị đếm
+- **Đơn vị đánh giá (`evaluation_unit`):** `image` (ảnh đạt `verified = true` khi có ít nhất 1 GT `person`, `iscrowd = 0`, `height < 32 px` không có dự đoán `person` nào của `SSDlite320` đạt đồng thời `score >= 0.30` và `IoU >= 0.50`).
+- **Điều kiện công bằng:** Cả `baseline`, `proposed` và phương pháp thử thách bổ sung `proposed_lowconf` đều chọn cùng ngân sách **`K = 20` ảnh** từ cùng kho ứng viên **`pool = 160` ảnh** chưa gán nhãn; danh sách chọn được khóa cứng tại `work/locked_selections.json` và `work/selected_locked_top20.csv` trước khi mở `locked/pool_gt_LOCKED.json`.
+- **Tỷ lệ nền thực tế của kho `pool` (chỉ tính sau khi mở nhãn để đối chiếu):** Toàn bộ `160` ảnh `pool` có **`13/160` ảnh (`8.12%`)** chứa lỗi mục tiêu, với tổng cộng **`56/56` hộp người nhỏ (`100.0%`)** bị `SSDlite320` bỏ sót hoàn toàn.
+
+#### 2. Bảng so sánh kết quả chính và thử thách bổ sung
+
+| Phương pháp | Thiết lập / Seed | Số ảnh đúng (`verified=true`) | Tỷ lệ (`%`) | Chênh vs `baseline` (`seed=16`) | Chênh vs `baseline` 10 seeds (`6.0%`) | Tổng box người nhỏ bị bỏ sót tìm được | Đường dẫn bằng chứng |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+| **`baseline` (Đối chứng chính)** | Lấy mẫu ngẫu nhiên (`seed=16`) | **1/20** | **5.0%** | — | -1.0 pp | 4 / 56 | `evidence/selected.csv` |
+| **`baseline` (Thử thách 10 seeds)** | Ngẫu nhiên 10 seeds (`16–25`) | **1.20/20** *(min `0/20`, max `3/20`)* | **6.0% ± 5.68 pp** | +1.0 pp | — | — | `work/pool_verification_summary.json` |
+| **`proposed` (Chính)** | `ResNet18` max cosine (`seed=null`, 7 seeds `dev`) | **4/20** | **20.0%** | **+15.0 pp** | **+14.0 pp** | 24 / 56 | `evidence/selected.csv` |
+| **`proposed_lowconf` (Thử thách Phương pháp 2)** | `SSDlite320` box `person` tin cậy thấp `[0.05, 0.30)`, `h < 32 px` (`seed=null`, không dùng nhãn `pool`) | **8/20** | **40.0%** | **+35.0 pp** | **+34.0 pp** | **44 / 56** | `work/bonus_selected_verified.csv` |
+
+- **Chi tiết thử thách bổ sung 1 — Độ ổn định `baseline` qua 10 seeds (`16–25`):** Số ảnh `verified = true` trên `K = 20` lần lượt là `1, 1, 0, 0, 1, 2, 3, 1, 0, 3` (trung bình `1.20/20 = 6.0%`, độ lệch chuẩn mẫu `±5.68 pp`, có 3/10 seed rơi vào `0/20`). Kết quả `proposed` (`4/20 = 20.0%`) vượt trên cả mức cao nhất của 10 seed ngẫu nhiên (`3/20 = 15.0%`), khẳng định mức cải thiện **+15.0 điểm phần trăm** so với `seed=16` (và **+14.0 điểm phần trăm** so với trung bình 10 seeds, **+11.88 điểm phần trăm** so với tỷ lệ nền `8.12%`) không phải do may mắn ngẫu nhiên.
+- **Chi tiết thử thách bổ sung 2 — So sánh với phương pháp tín hiệu cục bộ `proposed_lowconf`:** Chỉ cần tận dụng các dự đoán cận ngưỡng `[0.05, 0.30)` có chiều cao `< 32 px` từ chính `SSDlite320` (hoàn toàn không đọc nhãn `pool`), `proposed_lowconf` đạt **`8/20 = 40.0%`**, vượt `baseline (seed=16)` **+35.0 điểm phần trăm** và vượt `proposed` (`ResNet18`) **+20.0 điểm phần trăm**. Đáng chú ý, chỉ với ngân sách `20/160` ảnh (`12.5%` kho `pool`), `proposed_lowconf` đã thu hồi tới **`8/13` (`61.5%`)** tổng số ảnh lỗi và **`44/56` (`78.6%`)** tổng số người nhỏ bị bỏ sót trong toàn kho.
+
+![So sánh tỷ lệ tìm ảnh có người nhỏ bị bỏ sót giữa các phương pháp](evidence/figures/fig06_method_comparison.png)
+
+#### 3. Minh họa trực quan (chỉ dùng ảnh có `share_allowed = yes`, ghi rõ nguồn & giấy phép CC)
+
+- **3 ca đúng tiêu biểu (`verified = true` — khung đỏ: GT người nhỏ `< 32 px` bị bỏ sót, khung xanh dương: dự đoán `SSDlite320 >= 0.30`):**
+  1. `coco-000000446206` (`proposed #2`, `baseline #2`) — bỏ sót `4/4` người nhỏ (`h` từ `11.8 px` đến `23.3 px`, `0` dự đoán `>= 0.30`). Nguồn: [COCO 446206](http://images.cocodataset.org/val2017/000000446206.jpg) · Giấy phép: [CC BY-NC 2.0](http://creativecommons.org/licenses/by-nc/2.0/) (`share_allowed = yes`).
+     ![Minh họa ca đúng coco-000000446206](evidence/figures/fig01_verified_true_coco-000000446206.png)
+  2. `coco-000000207844` (`proposed #13`, `proposed_lowconf #4`) — bỏ sót `7/7` người nhỏ trong tổng số `14` GT `person` (`SSDlite320` chỉ bắt được `2` người lớn `>= 0.30`). Nguồn: [COCO 207844](http://images.cocodataset.org/val2017/000000207844.jpg) · Giấy phép: [CC BY-SA 2.0](http://creativecommons.org/licenses/by-sa/2.0/) (`share_allowed = yes`).
+     ![Minh họa ca đúng coco-000000207844](evidence/figures/fig02_verified_true_coco-000000207844.png)
+  3. `coco-000000389451` (`proposed #18`, `proposed_lowconf #8`) — bỏ sót `12/12` người nhỏ (`0` dự đoán `>= 0.30`). Nguồn: [COCO 389451](http://images.cocodataset.org/val2017/000000389451.jpg) · Giấy phép: [CC BY 2.0](http://creativecommons.org/licenses/by/2.0/) (`share_allowed = yes`).
+     ![Minh họa ca đúng coco-000000389451](evidence/figures/fig03_verified_true_coco-000000389451.png)
 
 ### Phân tích lỗi và bước tiếp theo
 
-[Mô tả ít nhất một ca sai hoặc một giới hạn của phương pháp. Nêu cách xử lý hoặc cách kiểm chứng tiếp.]
+#### 1. Phân loại các ca sai (`verified = false`) của `proposed`
+Trong `16/20` ảnh `proposed` chọn nhầm (`verified = false`), phân tích nhãn GT cho thấy hai nhóm lỗi rõ rệt:
+- **Nhóm A — Nhiễu nền toàn cảnh, hoàn toàn không có người (`6/16` ca, `GT person = 0`):** `ResNet18` bị chi phối bởi hậu cảnh (cỏ xanh, bầu trời, đường phố, kiến trúc) tương đồng với ảnh hạt giống `dev` dù ảnh `pool` không chứa người.
+- **Nhóm B — Có người nhưng không đạt ngưỡng nhỏ (`10/16` ca, `GT person > 0` nhưng `0` người `iscrowd = 0, h < 32 px`):** `ResNet18` tìm đúng loại cảnh có người ngoài trời nhưng không phân biệt được kích thước pixel tuyệt đối của người (`< 32 px` so với `>= 32 px`), hoặc đám đông ở xa được COCO gán cờ `iscrowd = 1`.
+
+#### 2. Soi kỹ 2 ca sai tiêu biểu
+
+1. **Ca sai 1 — `coco-000000416837` (`proposed #1`, `max_cos = 0.7858`, `verified = false`):**
+   - **Hiện tượng:** Đứng hạng **#1** toàn kho `pool` theo `ResNet18`, nhưng có **`0` GT `person`**, `0` dự đoán `SSDlite320 >= 0.30` và `0` dự đoán tin cậy thấp `[0.05, 0.30)`.
+   - **Nguyên nhân:** Ảnh `coco-000000416837` chụp một con bò trên sườn đồi cỏ xanh, có cây và đường mòn ngoài trời; ảnh hạt giống `dev` gần nhất kéo nó lên là `coco-000000107851` (`cos = 0.786`, chứa `8` người nhỏ cưỡi voi bị bỏ sót) cũng có thảm cỏ xanh, cây cối, ánh nắng ngoài trời và động vật cỡ lớn (voi). Do `ResNet18` dùng Global Average Pooling nén toàn bộ khung hình thành một vector 512 chiều duy nhất, đặc trưng **nền thiên nhiên + động vật lớn** chiếm >95% diện tích đã lấn át hoàn toàn tín hiệu của 8 người nhỏ `< 32 px` trên lưng voi. Đáng chú ý, `proposed_lowconf` **loại bỏ hoàn toàn** ca sai này vì `SSDlite320` không phát sinh box `person` tin cậy thấp nào trên ảnh.
+   - Nguồn: [COCO 416837](http://images.cocodataset.org/val2017/000000416837.jpg) · Giấy phép: [CC BY-SA 2.0](http://creativecommons.org/licenses/by-sa/2.0/) (`share_allowed = yes`).
+   ![Minh họa ca sai coco-000000416837](evidence/figures/fig04_verified_false_coco-000000416837.png)
+
+2. **Ca sai 2 — `coco-000000561958` (`proposed #10`, `max_cos = 0.7296` & `proposed_lowconf #3`, `max_score = 0.2304`, `verified = false`):**
+   - **Hiện tượng:** Cả `proposed` lẫn phương pháp bonus `proposed_lowconf` đều chọn nhầm ảnh khu trượt tuyết đông người này (`12` GT `person`, nhưng **`0` người nhỏ** thuộc `iscrowd = 0, h < 32 px`).
+   - **Nguyên nhân kép:**
+     - Với `proposed`: `ResNet18` ghép ảnh này với seed `coco-000000138639` (`cos = 0.730`, góc rộng tòa nhà lớn + người đi bộ ngoài trời) do tương đồng bố cục **tòa nhà lớn + nhóm người đứng ngoài trời**, nhưng thực tế các người riêng lẻ (`iscrowd = 0`) trong ảnh đều đứng ở cự ly trung bình–gần (`h >= 32 px`, `SSDlite320` đã phát hiện `6` người với `score` `0.31–0.91`), còn nhóm người xa hơn lại bị COCO gom thành vùng `iscrowd = 1` (khung nét đứt xanh lá lớn).
+     - Với `proposed_lowconf`: `SSDlite320` sinh tới `54` hộp tin cậy thấp `h < 32 px` (`max_score = 0.2304`), chủ yếu là các mảnh dự đoán phụ (fragment/duplicate boxes) quanh quần áo và thân người của nhóm người lớn đứng chen chúc bị che khuất một phần, không phải người nhỏ độc lập.
+   - Nguồn: [COCO 561958](http://images.cocodataset.org/val2017/000000561958.jpg) · Giấy phép: [CC BY-NC-SA 2.0](http://creativecommons.org/licenses/by-nc-sa/2.0/) (`share_allowed = yes`).
+   ![Minh họa ca sai coco-000000561958](evidence/figures/fig05_verified_false_coco-000000561958.png)
+
+#### 3. Giới hạn và bước tiếp theo
+1. **Khắc phục nhiễu nền toàn cảnh của `ResNet18` (Crop/Tile-based Embedding):** Thay vì trích 1 vector toàn ảnh, chia ảnh thành lưới ô nhỏ (tiling 2×2 hoặc 3×3) hoặc trích embedding quanh vùng có tín hiệu vật thể nhỏ rồi so khớp với vùng crop chứa người nhỏ từ `E_seed`; giúp loại bỏ các ca nền giống nhưng không có người như `coco-000000416837`.
+2. **Tinh lọc và kết hợp tín hiệu cục bộ (`proposed_lowconf` + lọc chồng lấn + bất đồng 2 detector):**
+   - Lọc bỏ các box tin cậy thấp `[0.05, 0.30)` nằm lọt bên trong hoặc chồng lấn lớn với các box `person` đã phát hiện (`score >= 0.30`) để giảm nhiễu mảnh dự đoán trên đám đông người lớn như `coco-000000561958`.
+   - Kết hợp điểm xếp hạng lai giữa tín hiệu tin cậy thấp đã lọc (hoặc bất đồng giữa `SSDlite320` và một detector mạnh hơn như `Faster R-CNN` / `YOLOv8n`) với độ tương đồng embedding.
+3. **Cách kiểm chứng tiếp theo:** Thử nghiệm các cải tiến trên với cùng giao thức khóa danh sách `K` trước khi mở nhãn trên kho `pool` lớn hơn (`500–1.000` ảnh) hoặc bộ dữ liệu có mã cảnh `scene_id` rõ ràng để tách `dev`/`pool` theo cảnh; đồng thời dùng các ca lỗi khai thác được để kiểm chứng hiệu quả của **sliced inference (SAHI)** hoặc fine-tuning nhằm kéo tỷ lệ bỏ sót người nhỏ giảm khỏi mức `100%` hiện tại.
 
 ### Demo và đóng góp
 
