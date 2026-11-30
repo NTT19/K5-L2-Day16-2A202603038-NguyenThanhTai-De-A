@@ -82,7 +82,38 @@ Kết quả ví dụ: đối chứng 0/2, cách của nhóm 1/2, chênh lệch *
 
 ### Vấn đề và nghiên cứu
 
-[Nêu phạm vi, giả thuyết, ít nhất một tài liệu kỹ thuật đáng tin cậy đã đọc và lý do chọn phương pháp.]
+#### 1. Phạm vi bài toán và định nghĩa lỗi mục tiêu
+- **Phạm vi:** Tìm thêm ảnh chứa **người nhỏ bị mô hình phát hiện bỏ sót** (False Negative) từ kho ứng viên chưa gán nhãn `pool` (160 ảnh, tách cứng từ 200 ảnh lấy mẫu ngẫu nhiên `seed=16` của `COCO 2017 Validation`, giữ riêng 40 ảnh làm tập phát triển `dev`) với ngân sách chọn cố định `K = 20` ảnh cho mỗi phương pháp.
+- **Mô hình mục tiêu (Target Detector):** `ssdlite320_mobilenet_v3_large` (weights `COCO_V1` của `torchvision`).
+- **Định nghĩa lỗi mục tiêu (`protocol.target_failure`):**
+  - **Người nhỏ:** Ground-truth box lớp `person` (`iscrowd = 0`) có chiều cao `< 32 px` (tham chiếu chuẩn vật thể nhỏ `32×32 px` của COCO; kiểm tra nhanh trên tập `dev` cho thấy có `7/40` ảnh chứa ít nhất 1 người `height < 32 px` và `8/40` ảnh có `area < 32×32 px`, đủ tạo tập mẫu lỗi hạt giống `E_seed` mà không cần chạm vào `pool`).
+  - **Bị bỏ sót (False Negative):** Không có dự đoán lớp `person` nào của `SSDlite320` đạt đồng thời độ tin cậy `score >= 0.30` và `IoU >= 0.50` so với GT box người nhỏ đó.
+  - **Ảnh đạt `verified = true`:** Có ít nhất 1 người nhỏ bị bỏ sót theo điều kiện trên.
+- **Nguyên tắc chống rò rỉ dữ liệu:** Tuyệt đối không đọc hoặc dùng nhãn GT của `pool` khi trích đặc trưng, lọc hay xếp hạng; nhãn `pool` được khóa riêng và chỉ mở để chấm `verified` sau khi đã chốt danh sách top `K = 20`.
+
+#### 2. Giả thuyết nghiên cứu
+Các ảnh khiến `SSDlite320` bỏ sót người nhỏ thường có đặc điểm bối cảnh toàn cảnh và bố cục tương đồng (ví dụ: cảnh góc rộng ngoài trời, đường phố, sân thể thao, bãi biển hoặc cảnh có chủ thể ở xa). Do đó, nếu dùng các ảnh lỗi đã xác minh trên tập `dev` làm tập hạt giống (`E_seed`), trích vector đặc trưng bằng `ResNet18` (pre-trained, chuẩn hóa L2) và xếp hạng ảnh trong `pool` theo độ tương đồng cosine cực đại:
+
+$$s(x) = \max_{e \in E_{\text{seed}}} \cos\big(\phi(x), \phi(e)\big)$$
+
+thì top `K = 20` ảnh được chọn (`proposed`) sẽ đạt tỷ lệ ảnh chứa lỗi mục tiêu (`verified = true`) cao hơn so với lấy mẫu ngẫu nhiên (`baseline`, `seed = 16`).
+
+#### 3. Tài liệu kỹ thuật gốc đã đọc
+1. **COCO Dataset Paper & Terms of Use `[R19]`** — Lin et al. (2014), *Microsoft COCO: Common Objects in Context* (ECCV 2014) và [COCO Terms of Use](https://cocodataset.org/#termsofuse):
+   - Chuẩn COCO phân loại vật thể nhỏ ($\text{AP}_{\text{small}}$) là các đối tượng có diện tích `< 32×32 px` (`< 1024 px²`), làm căn cứ kỹ thuật trực tiếp cho ngưỡng người nhỏ (`height < 32 px`).
+   - Nhãn COCO phát hành theo giấy phép `CC BY 4.0`, trong khi ảnh gốc thuộc bản quyền của tác giả trên Flickr theo từng giấy phép Creative Commons riêng; các ảnh mang điều khoản `NoDerivs` (`by-nd`, `by-nc-nd`) không được phép chia sẻ bản chỉnh sửa/vẽ đè khung bao (`share_allowed = no`).
+2. **Torchvision `ssdlite320_mobilenet_v3_large` `[R26]`** — [PyTorch Torchvision Detection Docs](https://pytorch.org/vision/stable/models/generated/torchvision.models.detection.ssdlite320_mobilenet_v3_large.html) (`SSDLite320_MobileNet_V3_Large_Weights.COCO_V1`):
+   - Detector một giai đoạn siêu nhẹ (~3.4M tham số, ~0.58 GFLOPS, COCO `val2017` box mAP = `21.3`), chạy nhanh trên CPU mà không cần GPU.
+   - Do kiến trúc resize ảnh đầu vào về cố định `320×320`, các đối tượng người nhỏ (`< 32 px` trên ảnh gốc ~640×480) bị suy giảm độ phân giải nghiêm trọng trên feature map, tạo ra lỗi bỏ sót rõ rệt và thực tế để khai thác.
+3. **ResNet18 `[R27]`** — He et al. (2016), *Deep Residual Learning for Image Recognition* (CVPR 2016) & [Torchvision ResNet18 Docs](https://pytorch.org/vision/stable/models/generated/torchvision.models.resnet18.html) (`ResNet18_Weights.DEFAULT`):
+   - Khi thay tầng phân loại cuối `fc` bằng `Identity`, mô hình xuất vector đặc trưng 512 chiều sau lớp Global Average Pooling; gọn nhẹ trên CPU và chuẩn hóa L2 giúp phép tính cosine similarity quy về tích vô hướng nhanh, ổn định.
+4. **FiftyOne Similarity Search `[R10]`** — [Voxel51 FiftyOne Brain Docs](https://docs.voxel51.com/user_guide/brain.html#similarity):
+   - Khuyến nghị lập chỉ mục vector embedding đã chuẩn hóa và truy vấn lân cận theo khoảng cách/độ tương đồng cosine để ưu tiên tìm các mẫu có đặc điểm thị giác gần với nhóm ca lỗi đã biết, tối ưu ngân sách kiểm tra `K`.
+
+#### 4. Lý do chọn phương pháp
+- **Phù hợp ràng buộc CPU & thời gian lab:** Cả `SSDlite320` và `ResNet18` đều nhẹ, chạy toàn bộ 200 ảnh mượt mà trên CPU, không cần huấn luyện lại và cho kết quả tất định (`seed = null`) ở bước xếp hạng.
+- **Công bằng & dễ kiểm chứng:** Phương pháp chỉ sử dụng thông tin từ `dev` (`E_seed`) và ảnh thô của `pool`, đảm bảo tách bạch hoàn toàn với nhãn `pool`.
+- **Mở rộng đối chiếu (Thử thách bổ sung):** Ngoài so sánh với `baseline` (`seed = 16` và thống kê thêm 10 seeds để đánh giá độ biến thiên), nhóm dự kiến đối chiếu thêm phương pháp không dùng nhãn thứ 2 dựa trên **tín hiệu tin cậy thấp của box người nhỏ** (`score` trong `[0.05, 0.30)`, `height < 32 px` từ `SSDlite320`) nhằm so sánh hiệu quả giữa đặc trưng toàn cảnh (ResNet18) và tín hiệu cục bộ từ chính detector.
 
 ### Dữ liệu và quyền sử dụng
 
